@@ -190,15 +190,62 @@
     function sfxWrong() { playTone([300, 240], 0.18, 'sine', 0.12); }
     function sfxWin() { playTone([523.25, 659.25, 783.99, 659.25, 1046.5], 0.18, 'triangle', 0.16); }
 
-    function speakText(text) {
+    const CHEER_PHRASES = [
+      'Hoan hô! Bé giỏi quá đi thôi!',
+      'Tuyệt vời ông mặt trời! Bé làm đúng rồi!',
+      'Xuất sắc quá bé ơi! Thưởng cho bé một ngôi sao vàng nè!',
+      'Đỉnh quá luôn! Bạn ong vỗ tay khen bé nè!',
+      'Chính xác rồi! Bé thông minh lắm luôn!',
+      'Siêu nhân lớp Một đây rồi! Đúng hoàn toàn!'
+    ];
+    const ENCOURAGE_PHRASES = [
+      'Gần đúng rồi bé ơi, cố lên nhé!',
+      'Không sao đâu, mình xem đáp án rồi cố gắng câu sau nha!'
+    ];
+
+    function pickVietnameseVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi') && /female|nữ|linh|my|google/i.test(v.name))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'))
+        || null;
+    }
+
+    function speakText(text, opts = {}) {
       if (!('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'vi-VN';
-        utter.rate = 0.92;
+        utter.rate = opts.rate ?? 0.95;
+        utter.pitch = opts.pitch ?? 1.05;
+        const v = pickVietnameseVoice();
+        if (v) utter.voice = v;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
+    }
+
+    function speakCheer(isCorrect) {
+      if (!soundEnabled) return;
+      const list = isCorrect ? CHEER_PHRASES : ENCOURAGE_PHRASES;
+      const phrase = list[Math.floor(Math.random() * list.length)];
+      setTimeout(() => {
+        speakText(phrase, isCorrect ? { pitch: 1.28, rate: 1.02 } : { pitch: 1.12, rate: 0.96 });
+      }, 220);
+    }
+
+    function speakFinishCelebration(name, total, maxPts) {
+      if (!soundEnabled) return;
+      const ratio = total / maxPts;
+      const scoreSpoken = String(formatScore(total)).replace(',', ' phẩy ');
+      const msg = ratio >= 0.9
+        ? `Hoan hô ${name}! Bé đạt ${scoreSpoken} trên ${maxPts} điểm! Bé xuất sắc quá đi thôi!`
+        : ratio >= 0.7
+        ? `Chúc mừng ${name} đã hoàn thành bài thi với ${scoreSpoken} trên ${maxPts} điểm! Bé giỏi lắm!`
+        : `Hoan hô ${name} đã hoàn thành bài thi! Bé đạt ${scoreSpoken} trên ${maxPts} điểm, cố gắng thêm chút nữa nhé!`;
+      setTimeout(() => {
+        speakText(msg, { pitch: 1.24, rate: 1.0 });
+      }, 380);
     }
 
     // =========================================================================
@@ -1135,7 +1182,16 @@
       const ans = getAnswer(state.qIndex);
       const res = evaluateQuestion(q, ans);
       state.checked[state.qIndex] = res;
-      if (res.isFull) sfxCorrect(); else sfxWrong();
+      if (res.isFull) {
+        sfxCorrect();
+        speakCheer(true);
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 38, spread: 60, origin: { y: 0.72 } });
+        }
+      } else {
+        sfxWrong();
+        speakCheer(false);
+      }
       render();
     }
 
@@ -1198,6 +1254,8 @@
       state.view = 'result';
       sfxWin();
       render();
+      const displayName = state.studentName.trim() || 'Bé chăm ngoan';
+      speakFinishCelebration(displayName, total, maxPts);
       if (typeof confetti === 'function' && (total / maxPts) >= 0.7) {
         confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
       }
@@ -1922,6 +1980,7 @@
         soundBtn.addEventListener('click', () => {
           soundEnabled = !soundEnabled;
           if (soundEnabled) sfxClick();
+          else if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
           render();
         });
       }
