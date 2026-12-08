@@ -419,6 +419,25 @@
         case 'rooster': return '<span class="text-5xl leading-none select-none">🐓</span>';
         case 'shoes': return '<span class="text-5xl leading-none select-none">👟</span>';
         case 'bulb': return '<span class="text-5xl leading-none select-none">💡</span>';
+        case 'pineapple': return '<span class="text-5xl leading-none select-none">🍍</span>';
+        case 'fish': return '<span class="text-5xl leading-none select-none">🐟</span>';
+        case 'book': return '<span class="text-5xl leading-none select-none">📖</span>';
+        case 'drum': return '<span class="text-5xl leading-none select-none">🥁</span>';
+        case 'strawberry': return '<span class="text-5xl leading-none select-none">🍓</span>';
+        case 'cat': return '<span class="text-5xl leading-none select-none">🐱</span>';
+        case 'bike': return '<span class="text-5xl leading-none select-none">🚲</span>';
+        case 'clock': return '<span class="text-5xl leading-none select-none">⏰</span>';
+        case 'duck': return '<span class="text-5xl leading-none select-none">🦆</span>';
+        case 'grape': return '<span class="text-5xl leading-none select-none">🍇</span>';
+        case 'house': return '<span class="text-5xl leading-none select-none">🏠</span>';
+        case 'scissors': return '<span class="text-5xl leading-none select-none">✂️</span>';
+        case 'turtle': return '<span class="text-5xl leading-none select-none">🐢</span>';
+        case 'plane': return '<span class="text-5xl leading-none select-none">✈️</span>';
+        case 'backpack': return '<span class="text-5xl leading-none select-none">🎒</span>';
+        case 'bee_emo': return '<span class="text-5xl leading-none select-none">🐝</span>';
+        case 'pear': return '<span class="text-5xl leading-none select-none">🍐</span>';
+        case 'blossom': return '<span class="text-5xl leading-none select-none">🌸</span>';
+        case 'car': return '<span class="text-5xl leading-none select-none">🚗</span>';
         default:
           return '';
       }
@@ -507,6 +526,63 @@
           <circle cx="130" cy="156" r="22" fill="none" stroke="#1864AB" stroke-width="2.8"/>
         </svg>`;
       }
+      if (sceneKey === 'shelf_clock_shoes') {
+        return `<svg viewBox="0 0 260 200" class="w-full max-w-[230px] h-auto mx-auto">
+          <rect x="25" y="178" width="210" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="64" y="84" width="132" height="58" rx="8" fill="#E0A96D" stroke="#6D4C41" stroke-width="3"/>
+          <rect x="74" y="142" width="12" height="36" rx="3" fill="#B07D4F" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="174" y="142" width="12" height="36" rx="3" fill="#B07D4F" stroke="#6D4C41" stroke-width="2.5"/>
+          <line x1="130" y1="84" x2="130" y2="142" stroke="#6D4C41" stroke-width="2.5"/>
+          <circle cx="118" cy="113" r="4" fill="#6D4C41"/><circle cx="142" cy="113" r="4" fill="#6D4C41"/>
+          <!-- Alarm Clock on top -->
+          <circle cx="130" cy="54" r="24" fill="#FFF5F5" stroke="#FA5252" stroke-width="4"/>
+          <circle cx="110" cy="34" r="8" fill="#FFD43B" stroke="#B37400" stroke-width="2.5"/>
+          <circle cx="150" cy="34" r="8" fill="#FFD43B" stroke="#B37400" stroke-width="2.5"/>
+          <line x1="130" y1="54" x2="130" y2="40" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+          <line x1="130" y1="54" x2="142" y2="54" stroke="#FA5252" stroke-width="3" stroke-linecap="round"/>
+          <!-- Shoes under cabinet -->
+          <rect x="96" y="158" width="30" height="16" rx="7" fill="#339AF0" stroke="#1864AB" stroke-width="2.5"/>
+          <rect x="134" y="158" width="30" height="16" rx="7" fill="#339AF0" stroke="#1864AB" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (sceneKey === 'desk_lamp_bag') {
+        return `<svg viewBox="0 0 280 190" class="w-full max-w-[260px] h-auto mx-auto">
+          <rect x="20" y="166" width="240" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="52" y="100" width="14" height="68" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="214" y="100" width="14" height="68" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="34" y="84" width="212" height="20" rx="8" fill="#E0A96D" stroke="#6D4C41" stroke-width="3"/>
+          <!-- Desk Lamp on table -->
+          <rect x="116" y="76" width="48" height="8" rx="4" fill="#339AF0" stroke="#1864AB" stroke-width="2.5"/>
+          <path d="M140 76 L124 44 L154 32" stroke="#1864AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M144 26 L170 40 L152 50 Z" fill="#FFD43B" stroke="#B37400" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- School bag under table -->
+          <rect x="116" y="122" width="48" height="44" rx="12" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.8"/>
+          <rect x="124" y="142" width="32" height="18" rx="5" fill="#FFE3E3" stroke="#A61E4D" stroke-width="2"/>
+          <path d="M130 122 Q140 110 150 122" stroke="#A61E4D" stroke-width="3" fill="none"/>
+        </svg>`;
+      }
+      if (sceneKey === 'bed_teddy_cat') {
+        return `<svg viewBox="0 0 280 190" class="w-full max-w-[260px] h-auto mx-auto">
+          <rect x="18" y="166" width="244" height="8" rx="4" fill="#E2E8F0"/>
+          <!-- Bed -->
+          <rect x="34" y="62" width="14" height="106" rx="5" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="232" y="84" width="14" height="84" rx="5" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="46" y="96" width="188" height="24" rx="8" fill="#A5D8FF" stroke="#1971C2" stroke-width="2.8"/>
+          <rect x="52" y="84" width="44" height="14" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+          <!-- Teddy bear on bed -->
+          <circle cx="144" cy="76" r="16" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <circle cx="131" cy="63" r="6" fill="#C68B59" stroke="#6D4C41" stroke-width="2"/>
+          <circle cx="157" cy="63" r="6" fill="#C68B59" stroke="#6D4C41" stroke-width="2"/>
+          <circle cx="139" cy="74" r="2.2" fill="#2B2D42"/><circle cx="149" cy="74" r="2.2" fill="#2B2D42"/>
+          <ellipse cx="144" cy="80" rx="5" ry="3.5" fill="#F3D5B5"/>
+          <!-- Cat under bed -->
+          <ellipse cx="146" cy="154" rx="22" ry="12" fill="#FFA94D" stroke="#B34700" stroke-width="2.4"/>
+          <circle cx="124" cy="146" r="12" fill="#FFB86C" stroke="#B34700" stroke-width="2.4"/>
+          <polygon points="114,138 116,128 122,135" fill="#FFA94D" stroke="#B34700" stroke-width="1.8"/>
+          <polygon points="134,138 132,128 126,135" fill="#FFA94D" stroke="#B34700" stroke-width="1.8"/>
+          <circle cx="120" cy="145" r="2" fill="#2B2D42"/><circle cx="128" cy="145" r="2" fill="#2B2D42"/>
+        </svg>`;
+      }
       // tree_bird_rabbit
       return `<svg viewBox="0 0 260 200" class="w-full max-w-[230px] h-auto mx-auto">
         <ellipse cx="130" cy="180" rx="95" ry="12" fill="#B2F2BB"/>
@@ -572,6 +648,14 @@
           <polygon points="74,52 82,48 82,108 74,112" fill="#FCC419"/>
           <ellipse cx="50" cy="24" rx="12" ry="7" transform="rotate(-20 50 24)" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
           <ellipse cx="70" cy="24" rx="12" ry="7" transform="rotate(20 70 24)" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+        </svg>`;
+      }
+      if (solidKey === 'milk_box') {
+        return `<svg viewBox="0 0 120 130" class="w-28 h-28 mx-auto">
+          <polygon points="60,18 92,32 60,46 28,32" fill="#E7F5FF" stroke="#1864AB" stroke-width="2.8"/>
+          <polygon points="28,32 60,46 60,116 28,102" fill="#74C0FC" stroke="#1864AB" stroke-width="2.8"/>
+          <polygon points="92,32 60,46 60,116 92,102" fill="#339AF0" stroke="#1864AB" stroke-width="2.8"/>
+          <polygon points="34,56 54,65 54,88 34,79" fill="#FFFFFF" opacity="0.9"/>
         </svg>`;
       }
       // wood_cube
@@ -734,6 +818,141 @@
             { left: '5 + 4', right: '7', answer: '>' }
           ]},
           { id: 10, type: 'picture_eq', points: 1, leftIcon: 'leaf_green', rightIcon: 'leaf_yellow', nLeft: 5, nRight: 3, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 6, title: 'Đề 6', subtitle: 'Quả táo & Hộp sữa', badgeColor: 'from-red-400 to-rose-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'apple_red', count: 7, prompt: 'Trong hình có mấy quả táo đỏ?', options: [6, 7, 8], answer: 7 },
+          { id: 2, type: 'between', points: 1, left: 3, right: 5, options: [2, 4, 6], answer: 4, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'shelf_clock_shoes', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Đồng hồ ở trên tủ.', answer: true },
+            { text: 'Đôi giày ở dưới tủ.', answer: true },
+            { text: 'Đôi giày ở trên đồng hồ.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'milk_box', prompt: 'Hộp sữa có dạng khối gì?', answer: 'Khối hộp chữ nhật' },
+          { id: 5, type: 'bond', points: 1, main: 9, top: 4, bot: 5, missing: 'bot', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [6, 2, 10, 3], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [2, 3, 6, 10] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '2 + 6 =', answer: 8 },
+            { expr: '5 + 4 =', answer: 9 },
+            { expr: '10 – 7 =', answer: 3 },
+            { expr: '7 – 2 + 5 =', answer: 10 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 2, b1: 2, b2: 3, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '9', right: '6', answer: '>' },
+            { left: '5 + 3', right: '8', answer: '=' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'star_yellow', rightIcon: 'star_blue', nLeft: 4, nRight: 5, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 7, title: 'Đề 7', subtitle: 'Bông hoa & Đèn học', badgeColor: 'from-cyan-400 to-teal-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'flower_red', count: 10, prompt: 'Trong hình có mấy bông hoa đỏ?', options: [8, 9, 10], answer: 10 },
+          { id: 2, type: 'between', points: 1, left: 1, right: 3, options: [0, 2, 4], answer: 2, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'desk_lamp_bag', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Đèn học ở trên bàn.', answer: true },
+            { text: 'Cặp sách ở dưới bàn.', answer: true },
+            { text: 'Đèn học ở dưới cặp sách.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'dice', prompt: 'Viên xúc xắc có dạng khối gì?', answer: 'Khối lập phương' },
+          { id: 5, type: 'bond', points: 1, main: 9, top: 7, bot: 2, missing: 'main', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [3, 9, 1, 7], dir: 'desc', prompt: 'Sắp xếp các số theo thứ tự từ lớn đến bé:', answer: [9, 7, 3, 1] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '6 + 4 =', answer: 10 },
+            { expr: '3 + 5 =', answer: 8 },
+            { expr: '8 – 6 =', answer: 2 },
+            { expr: '9 – 4 + 2 =', answer: 7 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 1, b1: 2, b2: 4, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '3', right: '7', answer: '<' },
+            { left: '10 – 4', right: '5', answer: '>' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'apple_red', rightIcon: 'apple_green', nLeft: 3, nRight: 6, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 8, title: 'Đề 8', subtitle: 'Ngôi sao & Gấu bông', badgeColor: 'from-yellow-400 to-amber-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'star_yellow', count: 8, prompt: 'Trong hình có mấy ngôi sao vàng?', options: [7, 8, 9], answer: 8 },
+          { id: 2, type: 'between', points: 1, left: 4, right: 6, options: [3, 5, 7], answer: 5, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'bed_teddy_cat', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Gấu bông ở trên giường.', answer: true },
+            { text: 'Chú mèo ở dưới giường.', answer: true },
+            { text: 'Chú mèo ở trên gấu bông.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'tissue', prompt: 'Hộp khăn giấy có dạng khối gì?', answer: 'Khối hộp chữ nhật' },
+          { id: 5, type: 'bond', points: 1, main: 8, top: 2, bot: 6, missing: 'top', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [8, 0, 5, 2], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [0, 2, 5, 8] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '4 + 4 =', answer: 8 },
+            { expr: '1 + 9 =', answer: 10 },
+            { expr: '7 – 5 =', answer: 2 },
+            { expr: '5 + 5 – 3 =', answer: 7 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 3, b1: 2, b2: 1, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '8', right: '8', answer: '=' },
+            { left: '2 + 4', right: '9', answer: '<' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'balloon_red', rightIcon: 'balloon_blue', nLeft: 6, nRight: 2, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 9, title: 'Đề 9', subtitle: 'Bóng bay & Đoàn xe', badgeColor: 'from-fuchsia-400 to-pink-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'balloon_red', count: 9, prompt: 'Trong hình có mấy quả bóng bay đỏ?', options: [8, 9, 10], answer: 9 },
+          { id: 2, type: 'between', points: 1, left: 0, right: 2, options: [0, 1, 3], answer: 1, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'three_cars', prompt: 'Quan sát 3 xe đang chạy về bên phải, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Xe con đỏ ở sau xe tải xanh.', answer: true },
+            { text: 'Xe buýt vàng ở giữa xe con và xe tải.', answer: false },
+            { text: 'Xe tải xanh ở sau xe buýt vàng.', answer: true }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'rubik', prompt: 'Khối ru-bích có dạng khối gì?', answer: 'Khối lập phương' },
+          { id: 5, type: 'bond', points: 1, main: 10, top: 7, bot: 3, missing: 'bot', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [4, 10, 6, 1], dir: 'desc', prompt: 'Sắp xếp các số theo thứ tự từ lớn đến bé:', answer: [10, 6, 4, 1] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '7 + 2 =', answer: 9 },
+            { expr: '3 + 7 =', answer: 10 },
+            { expr: '9 – 8 =', answer: 1 },
+            { expr: '8 – 6 + 5 =', answer: 7 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 2, b1: 3, b2: 1, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '10', right: '8', answer: '>' },
+            { left: '9 – 2', right: '7', answer: '=' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'flower_red', rightIcon: 'flower_yellow', nLeft: 4, nRight: 6, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 10, title: 'Đề 10', subtitle: 'Chiếc lá & Hộp quà', badgeColor: 'from-lime-500 to-emerald-600',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'leaf_green', count: 6, prompt: 'Trong hình có mấy chiếc lá xanh?', options: [5, 6, 7], answer: 6 },
+          { id: 2, type: 'between', points: 1, left: 6, right: 8, options: [5, 7, 9], answer: 7, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'tree_bird_rabbit', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Con thỏ ở dưới tán cây.', answer: true },
+            { text: 'Con chim ở dưới gốc cây.', answer: false },
+            { text: 'Con chim ở trên con thỏ.', answer: true }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'gift', prompt: 'Hộp quà có dạng khối gì?', answer: 'Khối hộp chữ nhật' },
+          { id: 5, type: 'bond', points: 1, main: 10, top: 5, bot: 5, missing: 'main', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [9, 3, 7, 0], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [0, 3, 7, 9] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '5 + 3 =', answer: 8 },
+            { expr: '2 + 8 =', answer: 10 },
+            { expr: '6 – 4 =', answer: 2 },
+            { expr: '10 – 5 + 4 =', answer: 9 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 1, b1: 3, b2: 2, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '5', right: '9', answer: '<' },
+            { left: '3 + 6', right: '8', answer: '>' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'leaf_green', rightIcon: 'leaf_yellow', nLeft: 7, nRight: 3, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
         ]
       }
     ];
@@ -946,6 +1165,216 @@
           { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
             tokens: ['gọn gàng', 'Lớp học', 'rất', 'của em'],
             answer: ['Lớp học', 'của em', 'rất', 'gọn gàng']
+          }
+        ]
+      },
+      {
+        id: 6, title: 'Đề 6', subtitle: 'Hát mừng thầy cô & c/k', badgeColor: 'from-cyan-400 to-blue-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'pineapple', word: 'quả dứa' },
+              { icon: 'fish', word: 'con cá' },
+              { icon: 'book', word: 'quyển sách' },
+              { icon: 'drum', word: 'cái trống' }
+            ],
+            wordChoices: ['con cá', 'cái trống', 'quả dứa', 'quyển sách']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Hát mừng thầy cô',
+            passage: 'Cả tháng nay, lớp em hăng say tập văn nghệ. Hội thi Hát mừng thầy cô nhân ngày 20 tháng 11 đã đến. Các lớp đều lên sân khấu, múa hát sôi nổi. Lớp em góp vui với tốp ca bài Cô giáo em. Hội thi thật vui.',
+            prompt: 'Hội thi Hát mừng thầy cô diễn ra nhân ngày nào?',
+            options: ['Ngày 1 tháng 6', 'Ngày 20 tháng 11', 'Ngày 2 tháng 9'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Hát mừng thầy cô',
+            passage: 'Cả tháng nay, lớp em hăng say tập văn nghệ. Hội thi Hát mừng thầy cô nhân ngày 20 tháng 11 đã đến. Các lớp đều lên sân khấu, múa hát sôi nổi. Lớp em góp vui với tốp ca bài Cô giáo em. Hội thi thật vui.',
+            prompt: 'Lớp bạn nhỏ góp vui với tiết mục gì?',
+            options: ['Tốp ca bài Cô giáo em', 'Múa sạp truyền thống', 'Đơn ca bài Lớp em'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['c', 'k'], prompt: 'Chọn c hay k điền vào chỗ trống:',
+            items: [
+              { before: 'cái ', after: 'éo', answer: 'k' },
+              { before: 'con ', after: 'á', answer: 'c' },
+              { before: '', after: 'ể chuyện', answer: 'k' },
+              { before: 'quả ', after: 'am', answer: 'c' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['hát múa', 'chăm chỉ'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Các lớp lên sân khấu ', after: ' sôi nổi.', answer: 'hát múa' },
+              { before: 'Bạn Lan học tập rất ', after: '.', answer: 'chăm chỉ' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['khen', 'Cô giáo', 'hát hay', 'lớp em'],
+            answer: ['Cô giáo', 'khen', 'lớp em', 'hát hay']
+          }
+        ]
+      },
+      {
+        id: 7, title: 'Đề 7', subtitle: 'Những ngày ở quê & g/gh', badgeColor: 'from-lime-500 to-green-600',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'strawberry', word: 'quả dâu' },
+              { icon: 'cat', word: 'con mèo' },
+              { icon: 'bike', word: 'xe đạp' },
+              { icon: 'clock', word: 'đồng hồ' }
+            ],
+            wordChoices: ['xe đạp', 'quả dâu', 'đồng hồ', 'con mèo']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Những ngày ở quê',
+            passage: 'Ba mẹ cho Nam về quê nghỉ hè. Ông bà dẫn Nam đi thăm làng dệt thổ cẩm. Các bạn rủ Nam lên rẫy nhặt nấm. Nam cảm thấy mọi thứ ở quê vừa quen lại vừa lạ.',
+            prompt: 'Ông bà dẫn Nam đi thăm nơi nào?',
+            options: ['Sở thú thành phố', 'Làng dệt thổ cẩm', 'Khu vui chơi'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Những ngày ở quê',
+            passage: 'Ba mẹ cho Nam về quê nghỉ hè. Ông bà dẫn Nam đi thăm làng dệt thổ cẩm. Các bạn rủ Nam lên rẫy nhặt nấm. Nam cảm thấy mọi thứ ở quê vừa quen lại vừa lạ.',
+            prompt: 'Các bạn rủ Nam lên rẫy làm gì?',
+            options: ['Nhặt nấm', 'Thả diều', 'Câu cá'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['g', 'gh'], prompt: 'Chọn g hay gh điền vào chỗ trống:',
+            items: [
+              { before: 'bàn ', after: 'ỗ', answer: 'g' },
+              { before: 'con ', after: 'ẹ', answer: 'gh' },
+              { before: 'cái ', after: 'ế', answer: 'gh' },
+              { before: '', after: 'à mái', answer: 'g' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['về quê', 'nhặt nấm'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Nghỉ hè, ba mẹ cho Nam ', after: '.', answer: 'về quê' },
+              { before: 'Các bạn rủ Nam lên rẫy ', after: '.', answer: 'nhặt nấm' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['dẫn', 'Ông bà', 'đi chơi', 'Nam'],
+            answer: ['Ông bà', 'dẫn', 'Nam', 'đi chơi']
+          }
+        ]
+      },
+      {
+        id: 8, title: 'Đề 8', subtitle: 'Bức tranh tình yêu & ng/ngh', badgeColor: 'from-pink-400 to-fuchsia-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'duck', word: 'con vịt' },
+              { icon: 'grape', word: 'quả nho' },
+              { icon: 'house', word: 'ngôi nhà' },
+              { icon: 'scissors', word: 'cái kéo' }
+            ],
+            wordChoices: ['quả nho', 'cái kéo', 'con vịt', 'ngôi nhà']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Bức tranh tình yêu',
+            passage: 'Sáng hôm sinh nhật của Diệu, mẹ thấy một bức tranh trên bàn. Bức tranh Diệu vẽ bé và ba mẹ đi chợ Tết. Góc phải bức tranh là dòng chữ Con yêu ba mẹ nhiều lắm. Nhìn tranh, mẹ rưng rưng cảm động.',
+            prompt: 'Diệu vẽ bức tranh gì tặng mẹ?',
+            options: ['Bé và ba mẹ đi chợ Tết', 'Các bạn đang đá cầu', 'Vườn hoa nhà bà'], answer: 0
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Bức tranh tình yêu',
+            passage: 'Sáng hôm sinh nhật của Diệu, mẹ thấy một bức tranh trên bàn. Bức tranh Diệu vẽ bé và ba mẹ đi chợ Tết. Góc phải bức tranh là dòng chữ Con yêu ba mẹ nhiều lắm. Nhìn tranh, mẹ rưng rưng cảm động.',
+            prompt: 'Góc phải bức tranh có dòng chữ gì?',
+            options: ['Chúc mừng năm mới', 'Con yêu ba mẹ nhiều lắm', 'Chúc mừng sinh nhật'], answer: 1
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['ng', 'ngh'], prompt: 'Chọn ng hay ngh điền vào chỗ trống:',
+            items: [
+              { before: '', after: 'ỉ lễ', answer: 'ngh' },
+              { before: 'củ ', after: 'ệ', answer: 'ngh' },
+              { before: 'cá ', after: 'ừ', answer: 'ng' },
+              { before: 'bắp ', after: 'ô', answer: 'ng' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['chợ Tết', 'cảm động'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Diệu vẽ cả nhà cùng đi ', after: '.', answer: 'chợ Tết' },
+              { before: 'Nhìn bức tranh của con, mẹ rất ', after: '.', answer: 'cảm động' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['vẽ tranh', 'Bạn Diệu', 'rất', 'đẹp'],
+            answer: ['Bạn Diệu', 'vẽ tranh', 'rất', 'đẹp']
+          }
+        ]
+      },
+      {
+        id: 9, title: 'Đề 9', subtitle: 'Ước mơ theo nghề ông & c/k', badgeColor: 'from-orange-400 to-red-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'turtle', word: 'con rùa' },
+              { icon: 'apple_red', word: 'quả táo' },
+              { icon: 'plane', word: 'máy bay' },
+              { icon: 'backpack', word: 'cái cặp' }
+            ],
+            wordChoices: ['máy bay', 'con rùa', 'cái cặp', 'quả táo']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Ước mơ theo nghề của ông',
+            passage: 'Ông của An là bác sĩ đông y. Ông nói thược dược, đậu biếc vừa làm cảnh, vừa có thể dùng làm vị thuốc. Cây lược vàng có thể dùng để chữa được nhiều thứ bệnh. An ước mơ sau này trở thành thầy thuốc giống ông.',
+            prompt: 'Ông của An làm nghề gì?',
+            options: ['Bác sĩ đông y', 'Giáo viên', 'Phi công'], answer: 0
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Ước mơ theo nghề của ông',
+            passage: 'Ông của An là bác sĩ đông y. Ông nói thược dược, đậu biếc vừa làm cảnh, vừa có thể dùng làm vị thuốc. Cây lược vàng có thể dùng để chữa được nhiều thứ bệnh. An ước mơ sau này trở thành thầy thuốc giống ông.',
+            prompt: 'An ước mơ sau này trở thành gì?',
+            options: ['Họa sĩ', 'Thầy thuốc giống ông', 'Kĩ sư'], answer: 1
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['c', 'k'], prompt: 'Chọn c hay k điền vào chỗ trống:',
+            items: [
+              { before: 'cái ', after: 'ệ', answer: 'k' },
+              { before: 'con ', after: 'ò', answer: 'c' },
+              { before: 'con ', after: 'iến', answer: 'k' },
+              { before: '', after: 'ây cam', answer: 'c' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['thầy thuốc', 'vị thuốc'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Đậu biếc có thể dùng làm ', after: '.', answer: 'vị thuốc' },
+              { before: 'An ước mơ lớn lên làm ', after: '.', answer: 'thầy thuốc' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['làm', 'An', 'ước mơ', 'thầy thuốc'],
+            answer: ['An', 'ước mơ', 'làm', 'thầy thuốc']
+          }
+        ]
+      },
+      {
+        id: 10, title: 'Đề 10', subtitle: 'Rùa con tìm nhà & g/gh', badgeColor: 'from-teal-400 to-emerald-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'bee_emo', word: 'con ong' },
+              { icon: 'pear', word: 'quả lê' },
+              { icon: 'blossom', word: 'bông hoa' },
+              { icon: 'car', word: 'ô tô' }
+            ],
+            wordChoices: ['quả lê', 'ô tô', 'con ong', 'bông hoa']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Rùa con tìm nhà',
+            passage: 'Có một chú rùa con đi tìm nhà của mình. Chú đến hỏi cô ong, bác thỏ. Họ đều lắc đầu không biết. Rùa bơi xuống sông tìm nhưng vẫn chẳng thấy. Cuối cùng, nhờ chị ốc sên, rùa biết được nhà của mình. Đó chính là chiếc mai chú mang trên lưng.',
+            prompt: 'Ai chỉ cho rùa con thấy nhà của mình?',
+            options: ['Cô ong', 'Bác thỏ', 'Chị ốc sên'], answer: 2
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Rùa con tìm nhà',
+            passage: 'Có một chú rùa con đi tìm nhà của mình. Chú đến hỏi cô ong, bác thỏ. Họ đều lắc đầu không biết. Rùa bơi xuống sông tìm nhưng vẫn chẳng thấy. Cuối cùng, nhờ chị ốc sên, rùa biết được nhà của mình. Đó chính là chiếc mai chú mang trên lưng.',
+            prompt: 'Nhà của rùa con chính là cái gì?',
+            options: ['Chiếc mai chú mang trên lưng', 'Bụi cỏ ven sông', 'Tổ chim trên cành'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['g', 'gh'], prompt: 'Chọn g hay gh điền vào chỗ trống:',
+            items: [
+              { before: '', after: 'i bài', answer: 'gh' },
+              { before: '', after: 'à con', answer: 'g' },
+              { before: '', after: 'ế gỗ', answer: 'gh' },
+              { before: 'con ', after: 'ấu', answer: 'g' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['lắc đầu', 'chiếc mai'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Cô ong và bác thỏ đều ', after: ' không biết.', answer: 'lắc đầu' },
+              { before: 'Nhà của rùa con là ', after: ' trên lưng.', answer: 'chiếc mai' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['tìm thấy', 'Chú rùa con', 'nhà', 'của mình'],
+            answer: ['Chú rùa con', 'tìm thấy', 'nhà', 'của mình']
           }
         ]
       }
@@ -1351,10 +1780,10 @@
 
           <div class="grid grid-cols-2 gap-3">
             <button data-switch-subject="toan" class="btn-3d py-3.5 px-4 rounded-2xl border-3 font-black text-base sm:text-lg flex items-center justify-center gap-2 ${state.subject === 'toan' ? 'bg-blue-500 border-blue-600 text-white shadow-md' : 'bg-white border-sky-200 text-slate-700 hover:bg-sky-50'}">
-              🧮 Môn Toán <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(5 đề • 10 câu)</span>
+              🧮 Môn Toán <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(10 đề • 10 câu)</span>
             </button>
             <button data-switch-subject="tv" class="btn-3d py-3.5 px-4 rounded-2xl border-3 font-black text-base sm:text-lg flex items-center justify-center gap-2 ${state.subject === 'tv' ? 'bg-rose-500 border-rose-600 text-white shadow-md' : 'bg-white border-rose-200 text-slate-700 hover:bg-rose-50'}">
-              📖 Tiếng Việt <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(5 đề • 6 câu)</span>
+              📖 Tiếng Việt <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(10 đề • 6 câu)</span>
             </button>
           </div>
 
