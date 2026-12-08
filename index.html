@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bé Vui Học Toán Lớp 1 – Ôn Tập Cuối Học Kì I</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #E8F6FF 0%, #FFFDF4 45%, #FFF7E6 100%);
+      min-height: 100vh;
+      color: #2B2D42;
+      overflow-x: hidden;
+    }
+    .kid-card {
+      background: #FFFFFF;
+      border: 3px solid #D9ECFF;
+      border-radius: 28px;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.09);
+    }
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-primary {
+      background: #FF8C42;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #D96B27;
+    }
+    .btn-primary:hover:not(:disabled) { background: #FF7A26; }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 2px 0 #D96B27; }
+
+    .btn-green {
+      background: #38B000;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #288200;
+    }
+    .btn-green:hover:not(:disabled) { background: #329E00; }
+    .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 #288200; }
+
+    .btn-blue {
+      background: #3A86FF;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #2563EB;
+    }
+    .btn-blue:hover:not(:disabled) { background: #2B78F5; }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 2px 0 #2563EB; }
+
+    .choice-tile {
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: all 0.15s ease;
+    }
+    .choice-tile:hover:not(:disabled) {
+      border-color: #60A5FA;
+      background: #F0F9FF;
+    }
+    .choice-tile.selected {
+      border-color: #3A86FF;
+      background: #DBEAFE;
+      box-shadow: 0 4px 0 #3A86FF;
+      color: #1D4ED8;
+    }
+    .choice-tile.correct {
+      border-color: #22C55E;
+      background: #DCFCE7;
+      box-shadow: 0 4px 0 #22C55E;
+      color: #15803D;
+    }
+    .choice-tile.wrong {
+      border-color: #EF4444;
+      background: #FEE2E2;
+      box-shadow: 0 4px 0 #EF4444;
+      color: #B91C1C;
+    }
+
+    .slot-box {
+      border: 3px dashed #93C5FD;
+      background: #F8FBFF;
+      transition: all 0.15s ease;
+    }
+    .slot-box.active-slot {
+      border: 3px solid #FF8C42;
+      background: #FFF7ED;
+      box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.22);
+    }
+    .slot-box.filled {
+      border-style: solid;
+      border-color: #3A86FF;
+      background: #EFF6FF;
+    }
+    .slot-box.correct {
+      border-style: solid;
+      border-color: #22C55E;
+      background: #DCFCE7;
+      color: #15803D;
+    }
+    .slot-box.wrong {
+      border-style: solid;
+      border-color: #EF4444;
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .numpad-key {
+      background: #FFFFFF;
+      border: 2.5px solid #BFDBFE;
+      box-shadow: 0 4px 0 #93C5FD;
+      border-radius: 16px;
+      font-weight: 900;
+      color: #1E3A8A;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .numpad-key:hover { background: #EFF6FF; }
+    .numpad-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #93C5FD; }
+
+    .count-item {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+    .count-item:hover { transform: scale(1.08); }
+    .count-item:active { transform: scale(0.95); }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-mascot { animation: floatSlow 3s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.25s ease-out; }
+  </style>
+</head>
+<body class="p-3 sm:p-5">
+  <div id="app" class="max-w-3xl mx-auto"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED SOUND EFFECTS (Web Audio API) & SPEECH (Vietnamese TTS)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freqs, dur = 0.14, type = 'sine', vol = 0.14) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f, now + idx * 0.09);
+        gain.gain.setValueAtTime(vol, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + dur + 0.02);
+      });
+    }
+
+    function sfxClick() { playTone([520], 0.06, 'triangle', 0.09); }
+    function sfxCorrect() { playTone([523.25, 659.25, 783.99, 1046.5], 0.15, 'triangle', 0.14); }
+    function sfxWrong() { playTone([300, 240], 0.18, 'sine', 0.12); }
+    function sfxWin() { playTone([523.25, 659.25, 783.99, 659.25, 1046.5], 0.18, 'triangle', 0.16); }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. CUTE VECTOR SVG ILLUSTRATIONS (100% Self-Contained, Razor Sharp)
+    // =========================================================================
+    function svgBee(mood = 'happy') {
+      const mouth = mood === 'wrong'
+        ? '<path d="M36 44 Q42 40 48 44" stroke="#3B2F2F" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+        : '<path d="M35 41 Q42 48 49 41" stroke="#3B2F2F" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      return `<svg viewBox="0 0 84 80" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 float-mascot" aria-hidden="true">
+        <ellipse cx="26" cy="24" rx="14" ry="10" transform="rotate(-25 26 24)" fill="#DFF6FF" stroke="#7CC6FE" stroke-width="2.5"/>
+        <ellipse cx="58" cy="24" rx="14" ry="10" transform="rotate(25 58 24)" fill="#DFF6FF" stroke="#7CC6FE" stroke-width="2.5"/>
+        <ellipse cx="42" cy="46" rx="26" ry="22" fill="#FFD43B" stroke="#3B2F2F" stroke-width="3"/>
+        <path d="M22 36 Q42 32 62 36" stroke="#3B2F2F" stroke-width="5" fill="none"/>
+        <path d="M18 49 Q42 45 66 49" stroke="#3B2F2F" stroke-width="5" fill="none"/>
+        <path d="M26 61 Q42 58 58 61" stroke="#3B2F2F" stroke-width="4" fill="none"/>
+        <circle cx="42" cy="37" r="14" fill="#FFE066" stroke="#3B2F2F" stroke-width="2.8"/>
+        <circle cx="37" cy="35" r="2.6" fill="#3B2F2F"/>
+        <circle cx="47" cy="35" r="2.6" fill="#3B2F2F"/>
+        <circle cx="33" cy="39" r="3" fill="#FF9AA2" opacity="0.7"/>
+        <circle cx="51" cy="39" r="3" fill="#FF9AA2" opacity="0.7"/>
+        ${mouth}
+        <path d="M36 23 Q32 13 28 14" stroke="#3B2F2F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M48 23 Q52 13 56 14" stroke="#3B2F2F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="28" cy="14" r="2.8" fill="#3B2F2F"/>
+        <circle cx="56" cy="14" r="2.8" fill="#3B2F2F"/>
+      </svg>`;
+    }
+
+    function svgIcon(kind) {
+      switch (kind) {
+        case 'orange':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <circle cx="40" cy="46" r="24" fill="#FF922B" stroke="#8C3B00" stroke-width="3"/>
+            <ellipse cx="32" cy="38" rx="6" ry="9" transform="rotate(-25 32 38)" fill="#FFC078" opacity="0.65"/>
+            <path d="M40 22 Q41 13 44 10" stroke="#795548" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M42 18 Q56 10 60 20 Q50 26 42 18 Z" fill="#40C057" stroke="#1B5E20" stroke-width="2.5"/>
+          </svg>`;
+        case 'butterfly':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <ellipse cx="24" cy="34" rx="18" ry="13" transform="rotate(-25 24 34)" fill="#4DABF7" stroke="#1864AB" stroke-width="2.5"/>
+            <ellipse cx="56" cy="34" rx="18" ry="13" transform="rotate(25 56 34)" fill="#4DABF7" stroke="#1864AB" stroke-width="2.5"/>
+            <ellipse cx="27" cy="52" rx="13" ry="11" transform="rotate(20 27 52)" fill="#FFA94D" stroke="#B34700" stroke-width="2.5"/>
+            <ellipse cx="53" cy="52" rx="13" ry="11" transform="rotate(-20 53 52)" fill="#FFA94D" stroke="#B34700" stroke-width="2.5"/>
+            <ellipse cx="40" cy="44" rx="5" ry="17" fill="#3B2F2F"/>
+            <path d="M38 28 Q32 16 28 18" stroke="#3B2F2F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M42 28 Q48 16 52 18" stroke="#3B2F2F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>`;
+        case 'flashlight':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <g transform="rotate(-25 40 40)">
+              <rect x="26" y="30" width="40" height="20" rx="6" fill="#339AF0" stroke="#1864AB" stroke-width="3"/>
+              <polygon points="14,24 28,30 28,50 14,56" fill="#FFD43B" stroke="#B37400" stroke-width="3"/>
+              <rect x="38" y="26" width="10" height="6" rx="2" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2"/>
+              <ellipse cx="14" cy="40" rx="4" ry="14" fill="#E7F5FF" stroke="#1864AB" stroke-width="2.5"/>
+            </g>
+          </svg>`;
+        case 'nonla':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <path d="M40 16 L70 50 Q40 60 10 50 Z" fill="#F3D98B" stroke="#8D6E63" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M22 36 Q40 43 58 36" stroke="#BC9A50" stroke-width="2" fill="none"/>
+            <path d="M30 27 Q40 31 50 27" stroke="#BC9A50" stroke-width="2" fill="none"/>
+            <path d="M26 52 Q40 72 54 52" stroke="#F06595" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="40" cy="63" r="4" fill="#F06595"/>
+          </svg>`;
+        case 'rubik_mini':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <polygon points="40,12 66,26 40,40 14,26" fill="#FFD43B" stroke="#2B2D42" stroke-width="2.5"/>
+            <polygon points="14,26 40,40 40,68 14,54" fill="#FF6B6B" stroke="#2B2D42" stroke-width="2.5"/>
+            <polygon points="66,26 40,40 40,68 66,54" fill="#339AF0" stroke="#2B2D42" stroke-width="2.5"/>
+            <line x1="27" y1="19" x2="53" y2="33" stroke="#2B2D42" stroke-width="2"/>
+            <line x1="53" y1="19" x2="27" y2="33" stroke="#2B2D42" stroke-width="2"/>
+            <line x1="27" y1="33" x2="27" y2="61" stroke="#2B2D42" stroke-width="2"/>
+            <line x1="53" y1="33" x2="53" y2="61" stroke="#2B2D42" stroke-width="2"/>
+            <line x1="14" y1="40" x2="40" y2="54" stroke="#2B2D42" stroke-width="2"/>
+            <line x1="66" y1="40" x2="40" y2="54" stroke="#2B2D42" stroke-width="2"/>
+          </svg>`;
+        case 'apple_red':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <path d="M32 18 C22 12 10 20 12 34 C14 48 24 54 32 50 C40 54 50 48 52 34 C54 20 42 12 32 18 Z" fill="#FA5252" stroke="#8C1D18" stroke-width="2.8"/>
+            <ellipse cx="22" cy="28" rx="4" ry="7" transform="rotate(-20 22 28)" fill="#FFA8A8" opacity="0.7"/>
+            <path d="M32 18 Q33 10 36 7" stroke="#6D4C41" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M34 14 Q45 8 48 16 Q40 20 34 14 Z" fill="#51CF66" stroke="#2B8A3E" stroke-width="2"/>
+          </svg>`;
+        case 'apple_green':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <path d="M32 18 C22 12 10 20 12 34 C14 48 24 54 32 50 C40 54 50 48 52 34 C54 20 42 12 32 18 Z" fill="#82C91E" stroke="#2B6B0F" stroke-width="2.8"/>
+            <ellipse cx="22" cy="28" rx="4" ry="7" transform="rotate(-20 22 28)" fill="#D8F5A2" opacity="0.75"/>
+            <path d="M32 18 Q33 10 36 7" stroke="#6D4C41" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M34 14 Q45 8 48 16 Q40 20 34 14 Z" fill="#40C057" stroke="#1B5E20" stroke-width="2"/>
+          </svg>`;
+        case 'flower_red':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <circle cx="32" cy="16" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+            <circle cx="47" cy="27" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+            <circle cx="41" cy="45" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+            <circle cx="23" cy="45" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+            <circle cx="17" cy="27" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+            <circle cx="32" cy="32" r="9" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+          </svg>`;
+        case 'flower_yellow':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <circle cx="32" cy="16" r="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+            <circle cx="47" cy="27" r="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+            <circle cx="41" cy="45" r="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+            <circle cx="23" cy="45" r="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+            <circle cx="17" cy="27" r="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+            <circle cx="32" cy="32" r="9" fill="#FF922B" stroke="#8C3B00" stroke-width="2.2"/>
+          </svg>`;
+        case 'star_yellow':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23" fill="#FFD43B" stroke="#B37400" stroke-width="2.8" stroke-linejoin="round"/>
+          </svg>`;
+        case 'star_blue':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23" fill="#4DABF7" stroke="#1864AB" stroke-width="2.8" stroke-linejoin="round"/>
+          </svg>`;
+        case 'balloon_red':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <ellipse cx="32" cy="26" rx="16" ry="20" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.6"/>
+            <ellipse cx="26" cy="19" rx="4" ry="7" transform="rotate(-18 26 19)" fill="#FFFFFF" opacity="0.55"/>
+            <path d="M32 46 Q29 53 34 60" stroke="#6D4C41" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`;
+        case 'balloon_blue':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <ellipse cx="32" cy="26" rx="16" ry="20" fill="#4DABF7" stroke="#1864AB" stroke-width="2.6"/>
+            <ellipse cx="26" cy="19" rx="4" ry="7" transform="rotate(-18 26 19)" fill="#FFFFFF" opacity="0.55"/>
+            <path d="M32 46 Q29 53 34 60" stroke="#6D4C41" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>`;
+        case 'leaf_green':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <path d="M12 46 Q14 14 52 14 Q50 48 12 46 Z" fill="#51CF66" stroke="#2B8A3E" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M12 46 L48 18" stroke="#2B8A3E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`;
+        case 'leaf_yellow':
+          return `<svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+            <path d="M12 46 Q14 14 52 14 Q50 48 12 46 Z" fill="#FFD43B" stroke="#B37400" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M12 46 L48 18" stroke="#B37400" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`;
+        case 'jackfruit':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <ellipse cx="36" cy="44" rx="22" ry="26" transform="rotate(-12 36 44)" fill="#82C91E" stroke="#2B6B0F" stroke-width="3"/>
+            <path d="M36 18 L39 10" stroke="#6D4C41" stroke-width="4" stroke-linecap="round"/>
+            <path d="M38 48 Q56 36 68 54 Q52 68 38 48 Z" fill="#FFE066" stroke="#2B6B0F" stroke-width="2.5"/>
+            <ellipse cx="52" cy="52" rx="6" ry="4" fill="#FAB005"/>
+          </svg>`;
+        case 'pomelo':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <path d="M40 20 C30 20 18 36 18 50 C18 64 28 70 40 70 C52 70 62 64 62 50 C62 36 50 20 40 20 Z" fill="#94D82D" stroke="#2B8A3E" stroke-width="3"/>
+            <path d="M40 20 Q41 12 44 10" stroke="#6D4C41" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M42 18 Q56 12 60 22 Q50 26 42 18 Z" fill="#40C057" stroke="#1B5E20" stroke-width="2.2"/>
+          </svg>`;
+        case 'rice':
+          return `<svg viewBox="0 0 80 80" class="w-14 h-14 sm:w-16 sm:h-16">
+            <path d="M40 68 L26 22 M40 68 L40 16 M40 68 L54 22" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-25 24 24)" fill="#FBBF24" stroke="#B45309" stroke-width="1.8"/>
+            <ellipse cx="40" cy="18" rx="5" ry="9" fill="#FBBF24" stroke="#B45309" stroke-width="1.8"/>
+            <ellipse cx="56" cy="24" rx="5" ry="9" transform="rotate(25 56 24)" fill="#FBBF24" stroke="#B45309" stroke-width="1.8"/>
+            <rect x="29" y="48" width="22" height="7" rx="3" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          </svg>`;
+        case 'trumpet': return '<span class="text-5xl leading-none select-none">🎺</span>';
+        case 'shrimp': return '<span class="text-5xl leading-none select-none">🦐</span>';
+        case 'candle': return '<span class="text-5xl leading-none select-none">🕯️</span>';
+        case 'cake': return '<span class="text-5xl leading-none select-none">🎂</span>';
+        case 'sailboat': return '<span class="text-5xl leading-none select-none">⛵</span>';
+        case 'pencil': return '<span class="text-5xl leading-none select-none">✏️</span>';
+        case 'lantern': return '<span class="text-5xl leading-none select-none">🏮</span>';
+        case 'crab': return '<span class="text-5xl leading-none select-none">🦀</span>';
+        case 'umbrella': return '<span class="text-5xl leading-none select-none">☂️</span>';
+        case 'banana': return '<span class="text-5xl leading-none select-none">🍌</span>';
+        case 'rooster': return '<span class="text-5xl leading-none select-none">🐓</span>';
+        case 'shoes': return '<span class="text-5xl leading-none select-none">👟</span>';
+        case 'bulb': return '<span class="text-5xl leading-none select-none">💡</span>';
+        default:
+          return '';
+      }
+    }
+
+    function svgScene(sceneKey) {
+      if (sceneKey === 'table_book_dog') {
+        return `<svg viewBox="0 0 280 190" class="w-full max-w-[260px] h-auto mx-auto">
+          <rect x="20" y="166" width="240" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="52" y="96" width="14" height="72" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="214" y="96" width="14" height="72" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="34" y="80" width="212" height="20" rx="8" fill="#E0A96D" stroke="#6D4C41" stroke-width="3"/>
+          <!-- Red Book on table -->
+          <rect x="100" y="54" width="80" height="26" rx="4" fill="#FA5252" stroke="#8C1D18" stroke-width="2.8"/>
+          <rect x="106" y="60" width="68" height="6" rx="2" fill="#FFF5F5"/>
+          <!-- Cute Puppy under table -->
+          <ellipse cx="140" cy="148" rx="24" ry="18" fill="#D4A373" stroke="#6D4C41" stroke-width="2.5"/>
+          <circle cx="140" cy="126" r="18" fill="#E6BE9A" stroke="#6D4C41" stroke-width="2.5"/>
+          <ellipse cx="122" cy="126" rx="7" ry="13" fill="#B07D4F" stroke="#6D4C41" stroke-width="2.2"/>
+          <ellipse cx="158" cy="126" rx="7" ry="13" fill="#B07D4F" stroke="#6D4C41" stroke-width="2.2"/>
+          <circle cx="134" cy="123" r="2.6" fill="#2B2D42"/>
+          <circle cx="146" cy="123" r="2.6" fill="#2B2D42"/>
+          <ellipse cx="140" cy="129" rx="4" ry="3" fill="#2B2D42"/>
+          <path d="M135 134 Q140 138 145 134" stroke="#2B2D42" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (sceneKey === 'table_vase_ball') {
+        return `<svg viewBox="0 0 280 190" class="w-full max-w-[260px] h-auto mx-auto">
+          <rect x="20" y="166" width="240" height="8" rx="4" fill="#E2E8F0"/>
+          <rect x="52" y="102" width="14" height="66" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="214" y="102" width="14" height="66" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="34" y="86" width="212" height="20" rx="8" fill="#E0A96D" stroke="#6D4C41" stroke-width="3"/>
+          <!-- Vase & Flower on table -->
+          <path d="M126 52 Q120 70 128 86 L152 86 Q160 70 154 52 Z" fill="#4DABF7" stroke="#1864AB" stroke-width="2.6"/>
+          <line x1="140" y1="52" x2="140" y2="26" stroke="#2F9E44" stroke-width="3.5"/>
+          <circle cx="140" cy="24" r="10" fill="#FF6B6B" stroke="#A61E4D" stroke-width="2.2"/>
+          <circle cx="140" cy="24" r="4" fill="#FFD43B"/>
+          <!-- Soccer ball under table -->
+          <circle cx="140" cy="144" r="22" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3"/>
+          <polygon points="140,132 149,139 146,150 134,150 131,139" fill="#2B2D42"/>
+        </svg>`;
+      }
+      if (sceneKey === 'three_cars') {
+        return `<svg viewBox="0 0 310 140" class="w-full max-w-[290px] h-auto mx-auto">
+          <rect x="8" y="96" width="294" height="26" rx="6" fill="#94A3B8"/>
+          <line x1="20" y1="109" x2="290" y2="109" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 10"/>
+          <!-- Left (back): Red Car -->
+          <rect x="18" y="72" width="60" height="24" rx="8" fill="#FA5252" stroke="#8C1D18" stroke-width="2.5"/>
+          <path d="M28 72 L36 56 L62 56 L70 72 Z" fill="#FA5252" stroke="#8C1D18" stroke-width="2.5"/>
+          <rect x="40" y="60" width="18" height="10" rx="2" fill="#E7F5FF"/>
+          <circle cx="32" cy="96" r="8" fill="#2B2D42"/><circle cx="64" cy="96" r="8" fill="#2B2D42"/>
+          <!-- Middle: Green Truck -->
+          <rect x="108" y="68" width="44" height="28" rx="4" fill="#51CF66" stroke="#2B8A3E" stroke-width="2.5"/>
+          <rect x="152" y="54" width="32" height="42" rx="6" fill="#40C057" stroke="#2B8A3E" stroke-width="2.5"/>
+          <rect x="160" y="60" width="18" height="14" rx="2" fill="#E7F5FF"/>
+          <circle cx="124" cy="96" r="8" fill="#2B2D42"/><circle cx="170" cy="96" r="8" fill="#2B2D42"/>
+          <!-- Right (front): Yellow Bus -->
+          <rect x="210" y="48" width="84" height="48" rx="10" fill="#FFD43B" stroke="#B37400" stroke-width="2.8"/>
+          <rect x="220" y="56" width="16" height="16" rx="3" fill="#E7F5FF" stroke="#B37400" stroke-width="1.8"/>
+          <rect x="242" y="56" width="16" height="16" rx="3" fill="#E7F5FF" stroke="#B37400" stroke-width="1.8"/>
+          <rect x="264" y="56" width="20" height="16" rx="3" fill="#E7F5FF" stroke="#B37400" stroke-width="1.8"/>
+          <circle cx="228" cy="96" r="8" fill="#2B2D42"/><circle cx="276" cy="96" r="8" fill="#2B2D42"/>
+          <!-- Direction arrow -->
+          <path d="M120 22 L195 22 M186 14 L196 22 L186 30" stroke="#3A86FF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (sceneKey === 'chair_cat_ball') {
+        return `<svg viewBox="0 0 260 200" class="w-full max-w-[230px] h-auto mx-auto">
+          <rect x="25" y="178" width="210" height="8" rx="4" fill="#E2E8F0"/>
+          <!-- Chair back & legs -->
+          <rect x="75" y="26" width="12" height="154" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="173" y="26" width="12" height="154" rx="4" fill="#C68B59" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="85" y="40" width="90" height="18" rx="4" fill="#E0A96D" stroke="#6D4C41" stroke-width="2.5"/>
+          <rect x="65" y="104" width="130" height="16" rx="6" fill="#E0A96D" stroke="#6D4C41" stroke-width="2.8"/>
+          <!-- Orange Cat on chair -->
+          <ellipse cx="130" cy="92" rx="22" ry="14" fill="#FFA94D" stroke="#B34700" stroke-width="2.5"/>
+          <circle cx="130" cy="70" r="16" fill="#FFB86C" stroke="#B34700" stroke-width="2.5"/>
+          <polygon points="116,60 118,46 127,56" fill="#FFA94D" stroke="#B34700" stroke-width="2"/>
+          <polygon points="144,60 142,46 133,56" fill="#FFA94D" stroke="#B34700" stroke-width="2"/>
+          <circle cx="124" cy="68" r="2.4" fill="#2B2D42"/><circle cx="136" cy="68" r="2.4" fill="#2B2D42"/>
+          <path d="M126 75 Q130 78 134 75" stroke="#2B2D42" stroke-width="2" fill="none"/>
+          <!-- Colorful Ball under chair -->
+          <circle cx="130" cy="156" r="22" fill="#4DABF7" stroke="#1864AB" stroke-width="2.8"/>
+          <path d="M130 134 A22 22 0 0 1 152 156 L130 156 Z" fill="#FFD43B"/>
+          <path d="M108 156 A22 22 0 0 1 130 134 L130 156 Z" fill="#FF6B6B"/>
+          <circle cx="130" cy="156" r="22" fill="none" stroke="#1864AB" stroke-width="2.8"/>
+        </svg>`;
+      }
+      // tree_bird_rabbit
+      return `<svg viewBox="0 0 260 200" class="w-full max-w-[230px] h-auto mx-auto">
+        <ellipse cx="130" cy="180" rx="95" ry="12" fill="#B2F2BB"/>
+        <rect x="114" y="96" width="32" height="84" rx="8" fill="#A1623B" stroke="#5D4037" stroke-width="2.8"/>
+        <circle cx="130" cy="62" r="46" fill="#51CF66" stroke="#2B8A3E" stroke-width="3"/>
+        <circle cx="92" cy="78" r="30" fill="#51CF66" stroke="#2B8A3E" stroke-width="3"/>
+        <circle cx="168" cy="78" r="30" fill="#51CF66" stroke="#2B8A3E" stroke-width="3"/>
+        <circle cx="130" cy="72" r="40" fill="#51CF66"/>
+        <!-- Blue Bird on tree -->
+        <ellipse cx="146" cy="54" rx="16" ry="12" fill="#339AF0" stroke="#1864AB" stroke-width="2.4"/>
+        <circle cx="158" cy="46" r="9" fill="#339AF0" stroke="#1864AB" stroke-width="2.4"/>
+        <polygon points="166,44 176,47 166,50" fill="#FFD43B" stroke="#B37400" stroke-width="1.5"/>
+        <circle cx="160" cy="44" r="2" fill="#2B2D42"/>
+        <!-- White Rabbit under tree -->
+        <ellipse cx="168" cy="166" rx="18" ry="13" fill="#FFFFFF" stroke="#64748B" stroke-width="2.4"/>
+        <circle cx="158" cy="154" r="11" fill="#FFFFFF" stroke="#64748B" stroke-width="2.4"/>
+        <ellipse cx="153" cy="136" rx="4" ry="12" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+        <ellipse cx="162" cy="136" rx="4" ry="12" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+        <circle cx="154" cy="152" r="2" fill="#2B2D42"/>
+        <circle cx="148" cy="156" r="2.2" fill="#FF8787"/>
+      </svg>`;
+    }
+
+    function svgSolid(solidKey) {
+      if (solidKey === 'rubik') {
+        return `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <polygon points="60,14 104,38 60,62 16,38" fill="#FFD43B" stroke="#2B2D42" stroke-width="3"/>
+          <polygon points="16,38 60,62 60,108 16,84" fill="#FF6B6B" stroke="#2B2D42" stroke-width="3"/>
+          <polygon points="104,38 60,62 60,108 104,84" fill="#339AF0" stroke="#2B2D42" stroke-width="3"/>
+          <line x1="38" y1="26" x2="82" y2="50" stroke="#2B2D42" stroke-width="2.5"/>
+          <line x1="82" y1="26" x2="38" y2="50" stroke="#2B2D42" stroke-width="2.5"/>
+          <line x1="38" y1="50" x2="38" y2="96" stroke="#2B2D42" stroke-width="2.5"/>
+          <line x1="82" y1="50" x2="82" y2="96" stroke="#2B2D42" stroke-width="2.5"/>
+          <line x1="16" y1="61" x2="60" y2="85" stroke="#2B2D42" stroke-width="2.5"/>
+          <line x1="104" y1="61" x2="60" y2="85" stroke="#2B2D42" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (solidKey === 'tissue') {
+        return `<svg viewBox="0 0 140 110" class="w-32 h-28 mx-auto">
+          <polygon points="20,48 82,26 124,48 62,70" fill="#B197FC" stroke="#5F3DC4" stroke-width="3"/>
+          <polygon points="20,48 62,70 62,98 20,76" fill="#9775FA" stroke="#5F3DC4" stroke-width="3"/>
+          <polygon points="124,48 62,70 62,98 124,76" fill="#7950F2" stroke="#5F3DC4" stroke-width="3"/>
+          <ellipse cx="72" cy="48" rx="18" ry="7" fill="#5F3DC4"/>
+          <path d="M60 48 Q58 18 76 14 Q86 28 84 48 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (solidKey === 'dice') {
+        return `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <polygon points="60,16 102,38 60,60 18,38" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+          <polygon points="18,38 60,60 60,104 18,82" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+          <polygon points="102,38 60,60 60,104 102,82" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+          <circle cx="60" cy="38" r="5" fill="#1E293B"/>
+          <circle cx="32" cy="58" r="4.5" fill="#1E293B"/><circle cx="46" cy="82" r="4.5" fill="#1E293B"/>
+          <circle cx="74" cy="68" r="4.5" fill="#1E293B"/><circle cx="88" cy="58" r="4.5" fill="#1E293B"/><circle cx="81" cy="82" r="4.5" fill="#1E293B"/>
+        </svg>`;
+      }
+      if (solidKey === 'gift') {
+        return `<svg viewBox="0 0 120 130" class="w-28 h-28 mx-auto">
+          <polygon points="60,26 96,42 60,58 24,42" fill="#FF8787" stroke="#A61E4D" stroke-width="2.8"/>
+          <polygon points="24,42 60,58 60,118 24,102" fill="#FA5252" stroke="#A61E4D" stroke-width="2.8"/>
+          <polygon points="96,42 60,58 60,118 96,102" fill="#E03131" stroke="#A61E4D" stroke-width="2.8"/>
+          <polygon points="38,48 46,52 46,112 38,108" fill="#FFD43B"/>
+          <polygon points="74,52 82,48 82,108 74,112" fill="#FCC419"/>
+          <ellipse cx="50" cy="24" rx="12" ry="7" transform="rotate(-20 50 24)" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+          <ellipse cx="70" cy="24" rx="12" ry="7" transform="rotate(20 70 24)" fill="#FFD43B" stroke="#B37400" stroke-width="2.2"/>
+        </svg>`;
+      }
+      // wood_cube
+      return `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+        <polygon points="60,16 102,38 60,60 18,38" fill="#F3D5B5" stroke="#8D6E63" stroke-width="3"/>
+        <polygon points="18,38 60,60 60,104 18,82" fill="#E0B084" stroke="#8D6E63" stroke-width="3"/>
+        <polygon points="102,38 60,60 60,104 102,82" fill="#C68B59" stroke="#8D6E63" stroke-width="3"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 3. ALL 5 MATH EXAMS DATA (100% Grounded in Đề 1 – Đề 5)
+    // =========================================================================
+    const EXAMS = [
+      {
+        id: 1,
+        title: 'Đề 1',
+        subtitle: 'Quả cam & Ru-bích',
+        badgeColor: 'from-amber-400 to-orange-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'orange', count: 9, prompt: 'Trong hình có mấy quả cam?', options: [7, 9, 8], answer: 9 },
+          { id: 2, type: 'between', points: 1, left: 6, right: 8, options: [5, 7, 9], answer: 7, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'table_book_dog', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Quyển sách ở trên bàn.', answer: true },
+            { text: 'Con chó ở dưới bàn.', answer: true },
+            { text: 'Con chó ở trên quyển sách.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'rubik', prompt: 'Khối ru-bích có dạng khối gì?', answer: 'Khối lập phương' },
+          { id: 5, type: 'bond', points: 1, main: 8, top: 3, bot: 5, missing: 'main', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [4, 8, 1, 10], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [1, 4, 8, 10] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '4 + 5 =', answer: 9 },
+            { expr: '7 + 3 =', answer: 10 },
+            { expr: '9 – 6 =', answer: 3 },
+            { expr: '8 – 3 + 4 =', answer: 9 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 2, b1: 3, b2: 2, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '7', right: '4', answer: '>' },
+            { left: '8', right: '3 + 5', answer: '=' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'apple_red', rightIcon: 'apple_green', nLeft: 5, nRight: 4, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Đề 2',
+        subtitle: 'Con bướm & Hoa đẹp',
+        badgeColor: 'from-sky-400 to-blue-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'butterfly', count: 8, prompt: 'Trong hình có mấy con bướm?', options: [7, 8, 9], answer: 8 },
+          { id: 2, type: 'between', points: 1, left: 7, right: 9, options: [6, 8, 10], answer: 8, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'table_vase_ball', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Bình hoa ở trên bàn.', answer: true },
+            { text: 'Quả bóng ở dưới bàn.', answer: true },
+            { text: 'Bình hoa ở dưới quả bóng.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'tissue', prompt: 'Hộp khăn giấy có dạng khối gì?', answer: 'Khối hộp chữ nhật' },
+          { id: 5, type: 'bond', points: 1, main: 10, top: 4, bot: 6, missing: 'bot', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [5, 2, 9, 0], dir: 'desc', prompt: 'Sắp xếp các số theo thứ tự từ lớn đến bé:', answer: [9, 5, 2, 0] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '3 + 6 =', answer: 9 },
+            { expr: '5 + 5 =', answer: 10 },
+            { expr: '8 – 5 =', answer: 3 },
+            { expr: '10 – 4 + 2 =', answer: 8 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 1, b1: 4, b2: 1, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '6', right: '9', answer: '<' },
+            { left: '7', right: '2 + 5', answer: '=' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'flower_red', rightIcon: 'flower_yellow', nLeft: 6, nRight: 3, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'Đề 3',
+        subtitle: 'Đèn pin & Xe vui',
+        badgeColor: 'from-emerald-400 to-green-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'flashlight', count: 7, prompt: 'Trong hình có mấy chiếc đèn pin?', options: [7, 6, 8], answer: 7 },
+          { id: 2, type: 'between', points: 1, left: 2, right: 4, options: [1, 3, 5], answer: 3, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'three_cars', prompt: 'Quan sát 3 xe đang chạy về bên phải, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Xe tải xanh ở giữa xe buýt và xe con.', answer: true },
+            { text: 'Xe con đỏ ở trước xe tải xanh.', answer: false },
+            { text: 'Xe buýt vàng ở trước xe tải xanh.', answer: true }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'dice', prompt: 'Viên xúc xắc có dạng khối gì?', answer: 'Khối lập phương' },
+          { id: 5, type: 'bond', points: 1, main: 9, top: 6, bot: 3, missing: 'main', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [7, 1, 10, 4], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [1, 4, 7, 10] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '2 + 7 =', answer: 9 },
+            { expr: '6 + 2 =', answer: 8 },
+            { expr: '10 – 3 =', answer: 7 },
+            { expr: '4 + 5 – 2 =', answer: 7 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 3, b1: 1, b2: 4, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '8', right: '5', answer: '>' },
+            { left: '4 + 3', right: '9', answer: '<' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'star_yellow', rightIcon: 'star_blue', nLeft: 5, nRight: 2, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Đề 4',
+        subtitle: 'Nón lá & Mèo con',
+        badgeColor: 'from-pink-400 to-rose-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'nonla', count: 10, prompt: 'Trong hình có mấy chiếc nón lá?', options: [8, 9, 10], answer: 10 },
+          { id: 2, type: 'between', points: 1, left: 5, right: 7, options: [4, 6, 8], answer: 6, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'chair_cat_ball', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Chú mèo ở trên ghế.', answer: true },
+            { text: 'Quả bóng ở dưới ghế.', answer: true },
+            { text: 'Quả bóng ở trên chú mèo.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'gift', prompt: 'Hộp quà có dạng khối gì?', answer: 'Khối hộp chữ nhật' },
+          { id: 5, type: 'bond', points: 1, main: 7, top: 2, bot: 5, missing: 'top', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [8, 3, 6, 10], dir: 'desc', prompt: 'Sắp xếp các số theo thứ tự từ lớn đến bé:', answer: [10, 8, 6, 3] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '5 + 4 =', answer: 9 },
+            { expr: '8 + 2 =', answer: 10 },
+            { expr: '7 – 4 =', answer: 3 },
+            { expr: '9 – 5 + 3 =', answer: 7 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 2, b1: 2, b2: 4, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '10', right: '7', answer: '>' },
+            { left: '6', right: '9 – 3', answer: '=' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'balloon_red', rightIcon: 'balloon_blue', nLeft: 7, nRight: 3, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Đề 5',
+        subtitle: 'Khu vườn vui nhộn',
+        badgeColor: 'from-violet-400 to-purple-500',
+        questions: [
+          { id: 1, type: 'count', points: 1, icon: 'rubik_mini', count: 6, prompt: 'Trong hình có mấy khối ru-bích?', options: [5, 6, 7], answer: 6 },
+          { id: 2, type: 'between', points: 1, left: 8, right: 10, options: [7, 9, 10], answer: 9, prompt: 'Chọn số thích hợp điền vào chỗ chấm:' },
+          { id: 3, type: 'tf', points: 1.5, scene: 'tree_bird_rabbit', prompt: 'Quan sát tranh, chọn Đúng (đ) hay Sai (s):', items: [
+            { text: 'Con chim ở trên cành cây.', answer: true },
+            { text: 'Con thỏ ở dưới gốc cây.', answer: true },
+            { text: 'Con thỏ ở trên con chim.', answer: false }
+          ]},
+          { id: 4, type: 'solid', points: 0.5, solid: 'wood_cube', prompt: 'Khối gỗ có dạng khối gì?', answer: 'Khối lập phương' },
+          { id: 5, type: 'bond', points: 1, main: 10, top: 4, bot: 6, missing: 'main', prompt: 'Điền số còn thiếu vào sơ đồ tách – gộp:' },
+          { id: 6, type: 'sort', points: 1, numbers: [9, 2, 7, 5], dir: 'asc', prompt: 'Sắp xếp các số theo thứ tự từ bé đến lớn:', answer: [2, 5, 7, 9] },
+          { id: 7, type: 'calc4', points: 1, prompt: 'Tính các phép tính sau:', items: [
+            { expr: '1 + 8 =', answer: 9 },
+            { expr: '4 + 6 =', answer: 10 },
+            { expr: '9 – 7 =', answer: 2 },
+            { expr: '6 + 3 – 4 =', answer: 5 }
+          ]},
+          { id: 8, type: 'pyramid', points: 1, b0: 1, b1: 3, b2: 1, prompt: 'Điền số còn thiếu vào tháp cộng (ô trên bằng tổng hai ô liền dưới):' },
+          { id: 9, type: 'compare', points: 1, prompt: 'Chọn dấu >, =, < thích hợp:', items: [
+            { left: '4', right: '8', answer: '<' },
+            { left: '5 + 4', right: '7', answer: '>' }
+          ]},
+          { id: 10, type: 'picture_eq', points: 1, leftIcon: 'leaf_green', rightIcon: 'leaf_yellow', nLeft: 5, nRight: 3, prompt: 'Quan sát hình, ghép 1 phép tính thích hợp:' }
+        ]
+      }
+    ];
+
+    const TV_EXAMS = [
+      {
+        id: 1, title: 'Đề 1', subtitle: 'Vườn nhà & Phân biệt g/gh', badgeColor: 'from-rose-400 to-pink-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'butterfly', word: 'con bướm' },
+              { icon: 'orange', word: 'quả cam' },
+              { icon: 'flashlight', word: 'đèn pin' },
+              { icon: 'nonla', word: 'nón lá' }
+            ],
+            wordChoices: ['quả cam', 'con bướm', 'nón lá', 'đèn pin']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Vườn nhà',
+            passage: 'Nhà Hiệp có mảnh vườn nhỏ. Mẹ trồng mướp hương, rau diếp cá. Bố trồng táo, hồng xiêm. Mẹ nói cây xanh góp phần chống ô nhiễm. Ngày chủ nhật, Hiệp thường tưới nước, nhổ cỏ cho cây. Cả nhà đều yêu quý mảnh vườn xanh mát.',
+            prompt: 'Bố của Hiệp trồng những cây gì?',
+            options: ['Mướp hương, rau diếp cá', 'Táo, hồng xiêm', 'Cam, bưởi'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Vườn nhà',
+            passage: 'Nhà Hiệp có mảnh vườn nhỏ. Mẹ trồng mướp hương, rau diếp cá. Bố trồng táo, hồng xiêm. Mẹ nói cây xanh góp phần chống ô nhiễm. Ngày chủ nhật, Hiệp thường tưới nước, nhổ cỏ cho cây. Cả nhà đều yêu quý mảnh vườn xanh mát.',
+            prompt: 'Ngày chủ nhật, Hiệp thường làm gì cho cây?',
+            options: ['Tưới nước, nhổ cỏ', 'Hái quả, tỉa cành', 'Bón phân, bắt sâu'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['g', 'gh'], prompt: 'Chọn g hay gh điền vào chỗ trống:',
+            items: [
+              { before: 'bàn ', after: 'ỗ', answer: 'g' },
+              { before: 'cái ', after: 'ế', answer: 'gh' },
+              { before: '', after: 'i bài', answer: 'gh' },
+              { before: 'con ', after: 'à', answer: 'g' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['tưới cây', 'đi học'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Sáng thứ Hai, bé vui vẻ ', after: '.', answer: 'đi học' },
+              { before: 'Chiều chủ nhật, bé giúp ông ', after: '.', answer: 'tưới cây' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['chơi', 'ở', 'Các bạn', 'đang', 'sân trường'],
+            answer: ['Các bạn', 'đang', 'chơi', 'ở', 'sân trường']
+          }
+        ]
+      },
+      {
+        id: 2, title: 'Đề 2', subtitle: 'Thể dục giữa giờ & ng/ngh', badgeColor: 'from-amber-400 to-orange-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'trumpet', word: 'cái kèn' },
+              { icon: 'shrimp', word: 'con tôm' },
+              { icon: 'candle', word: 'cây nến' },
+              { icon: 'jackfruit', word: 'quả mít' }
+            ],
+            wordChoices: ['con tôm', 'quả mít', 'cái kèn', 'cây nến']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Tập thể dục giữa giờ',
+            passage: 'Sau hồi trống tùng, tùng, tùng, chúng em ra sân, xếp hàng thẳng tắp. Một bản nhạc vui nhộn vang lên. Chúng em hào hứng tập thể dục giữa giờ. Các thầy cô giáo khen chúng em tập đều và đẹp.',
+            prompt: 'Sau hồi trống, các bạn nhỏ làm gì?',
+            options: ['Vào lớp học bài', 'Ra sân, xếp hàng thẳng tắp', 'Đi dạo quanh sân'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Tập thể dục giữa giờ',
+            passage: 'Sau hồi trống tùng, tùng, tùng, chúng em ra sân, xếp hàng thẳng tắp. Một bản nhạc vui nhộn vang lên. Chúng em hào hứng tập thể dục giữa giờ. Các thầy cô giáo khen chúng em tập đều và đẹp.',
+            prompt: 'Các thầy cô giáo khen các bạn điều gì?',
+            options: ['Tập đều và đẹp', 'Hát hay và to', 'Chạy nhanh và khỏe'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['ng', 'ngh'], prompt: 'Chọn ng hay ngh điền vào chỗ trống:',
+            items: [
+              { before: 'củ ', after: 'ệ', answer: 'ngh' },
+              { before: 'con ', after: 'é', answer: 'ngh' },
+              { before: 'cá ', after: 'ừ', answer: 'ng' },
+              { before: '', after: 'ủ trưa', answer: 'ng' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['xếp hàng', 'nhổ cỏ'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Ra sân tập thể dục, các bạn đều ', after: ' thẳng tắp.', answer: 'xếp hàng' },
+              { before: 'Cuối tuần, em giúp mẹ ', after: ' trong vườn.', answer: 'nhổ cỏ' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['bánh kem', 'Mẹ', 'mua', 'cho', 'bé'],
+            answer: ['Mẹ', 'mua', 'bánh kem', 'cho', 'bé']
+          }
+        ]
+      },
+      {
+        id: 3, title: 'Đề 3', subtitle: 'Mừng sinh nhật & c/k', badgeColor: 'from-sky-400 to-blue-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'cake', word: 'bánh kem' },
+              { icon: 'sailboat', word: 'cánh buồm' },
+              { icon: 'pencil', word: 'bút chì' },
+              { icon: 'pomelo', word: 'quả bưởi' }
+            ],
+            wordChoices: ['bút chì', 'bánh kem', 'quả bưởi', 'cánh buồm']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Mừng sinh nhật ở lớp',
+            passage: 'Ngày đầu mỗi tháng trong năm học, cô và lớp tổ chức mừng sinh nhật. Nhóm thì bày quà bánh, nhóm thì trang trí bảng. Các bạn sinh nhật trong tháng đều có quà. Cả lớp ăn bánh và chụp ảnh rất vui.',
+            prompt: 'Lớp tổ chức mừng sinh nhật vào ngày nào của tháng?',
+            options: ['Ngày cuối tháng', 'Ngày đầu mỗi tháng', 'Ngày chủ nhật'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Mừng sinh nhật ở lớp',
+            passage: 'Ngày đầu mỗi tháng trong năm học, cô và lớp tổ chức mừng sinh nhật. Nhóm thì bày quà bánh, nhóm thì trang trí bảng. Các bạn sinh nhật trong tháng đều có quà. Cả lớp ăn bánh và chụp ảnh rất vui.',
+            prompt: 'Trong buổi sinh nhật, cả lớp làm gì rất vui?',
+            options: ['Đi tham quan vườn thú', 'Thi kéo co và nhảy dây', 'Ăn bánh và chụp ảnh'], answer: 2
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['c', 'k'], prompt: 'Chọn c hay k điền vào chỗ trống:',
+            items: [
+              { before: 'con ', after: 'iến', answer: 'k' },
+              { before: 'quả ', after: 'am', answer: 'c' },
+              { before: 'cái ', after: 'èn', answer: 'k' },
+              { before: 'con ', after: 'ua', answer: 'c' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['đọc sách', 'thả diều'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Buổi chiều, các bạn nhỏ ra đồng ', after: '.', answer: 'thả diều' },
+              { before: 'Tối đến, em ngồi ngay ngắn ', after: '.', answer: 'đọc sách' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['hót', 'Chim sáo', 'trên cành cây', 'líu lo'],
+            answer: ['Chim sáo', 'hót', 'líu lo', 'trên cành cây']
+          }
+        ]
+      },
+      {
+        id: 4, title: 'Đề 4', subtitle: 'Chú heo đất & g/gh', badgeColor: 'from-emerald-400 to-green-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'lantern', word: 'đèn lồng' },
+              { icon: 'crab', word: 'con cua' },
+              { icon: 'umbrella', word: 'cái ô' },
+              { icon: 'rice', word: 'bó lúa' }
+            ],
+            wordChoices: ['con cua', 'cái ô', 'đèn lồng', 'bó lúa']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Chú heo đất của lớp',
+            passage: 'Lớp em có một chú heo đất béo múp míp. Mới về lớp ba tháng, chú đã nặng trịch. Cô giáo giúp lớp đập heo, góp cho phong trào Trao góc học tập, giúp bạn học tốt. Rồi cô bắt nhịp cho cả lớp hát bài Con heo đất vui nhộn.',
+            prompt: 'Các bạn nhỏ đập chú heo đất để làm gì?',
+            options: ['Mua đồ chơi cho lớp', 'Góp cho phong trào Trao góc học tập, giúp bạn học tốt', 'Mua bánh kẹo liên hoan'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Chú heo đất của lớp',
+            passage: 'Lớp em có một chú heo đất béo múp míp. Mới về lớp ba tháng, chú đã nặng trịch. Cô giáo giúp lớp đập heo, góp cho phong trào Trao góc học tập, giúp bạn học tốt. Rồi cô bắt nhịp cho cả lớp hát bài Con heo đất vui nhộn.',
+            prompt: 'Sau khi đập heo, cô giáo bắt nhịp cho cả lớp hát bài gì?',
+            options: ['Con heo đất', 'Lớp em', 'Cô giáo em'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['g', 'gh'], prompt: 'Chọn g hay gh điền vào chỗ trống:',
+            items: [
+              { before: 'con ', after: 'ẹ', answer: 'gh' },
+              { before: '', after: 'à trống', answer: 'g' },
+              { before: '', after: 'i chép', answer: 'gh' },
+              { before: 'quả ', after: 'ấc', answer: 'g' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['rước đèn', 'tập vẽ'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Đêm Trung thu, chúng em vui vẻ đi ', after: '.', answer: 'rước đèn' },
+              { before: 'Hôm nay, bé lấy hộp bút màu ra ', after: '.', answer: 'tập vẽ' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['tưới rau', 'Ông nội', 'ngoài vườn', 'đang'],
+            answer: ['Ông nội', 'đang', 'tưới rau', 'ngoài vườn']
+          }
+        ]
+      },
+      {
+        id: 5, title: 'Đề 5', subtitle: 'Thiên tài Ê-đi-xơn & ng/ngh', badgeColor: 'from-violet-400 to-purple-500',
+        questions: [
+          { id: 1, type: 'tv_match', points: 1, prompt: 'Chọn từ thích hợp cho mỗi hình ảnh sau:',
+            pairs: [
+              { icon: 'banana', word: 'nải chuối' },
+              { icon: 'rooster', word: 'con gà' },
+              { icon: 'shoes', word: 'đôi giày' },
+              { icon: 'bulb', word: 'bóng điện' }
+            ],
+            wordChoices: ['đôi giày', 'nải chuối', 'bóng điện', 'con gà']
+          },
+          { id: 2, type: 'tv_mcq', points: 1, passageTitle: 'Thiên tài Ê-đi-xơn',
+            passage: 'Ê-đi-xơn là người mang lại đèn điện cho con người. Bóng đèn điện của ông được gọi là mặt trời thứ hai. Khi còn nhỏ, ông hay hỏi về mọi thứ xung quanh. Ham hiểu biết là lí do đầu tiên giúp ông có nhiều phát minh nhất thế giới.',
+            prompt: 'Bóng đèn điện của Ê-đi-xơn được gọi là gì?',
+            options: ['Ngôi sao sáng', 'Mặt trời thứ hai', 'Vầng trăng tròn'], answer: 1
+          },
+          { id: 3, type: 'tv_mcq', points: 1, passageTitle: 'Thiên tài Ê-đi-xơn',
+            passage: 'Ê-đi-xơn là người mang lại đèn điện cho con người. Bóng đèn điện của ông được gọi là mặt trời thứ hai. Khi còn nhỏ, ông hay hỏi về mọi thứ xung quanh. Ham hiểu biết là lí do đầu tiên giúp ông có nhiều phát minh nhất thế giới.',
+            prompt: 'Lí do đầu tiên giúp ông có nhiều phát minh nhất thế giới là gì?',
+            options: ['Ham hiểu biết', 'Chăm tập thể dục', 'Thích đi du lịch'], answer: 0
+          },
+          { id: 4, type: 'tv_fill_sound', points: 1, choices: ['ng', 'ngh'], prompt: 'Chọn ng hay ngh điền vào chỗ trống:',
+            items: [
+              { before: '', after: 'ỉ hè', answer: 'ngh' },
+              { before: 'bắp ', after: 'ô', answer: 'ng' },
+              { before: '', after: 'e nhạc', answer: 'ngh' },
+              { before: 'con ', after: 'ựa', answer: 'ng' }
+            ]
+          },
+          { id: 5, type: 'tv_fill_word', points: 1, choices: ['giặt đồ', 'cắt giấy'], prompt: 'Chọn từ thích hợp điền vào chỗ trống:',
+            items: [
+              { before: 'Bé lấy kéo và giấy màu ra ', after: '.', answer: 'cắt giấy' },
+              { before: 'Ngày chủ nhật, chị giúp mẹ ', after: '.', answer: 'giặt đồ' }
+            ]
+          },
+          { id: 6, type: 'tv_sort_sent', points: 1, prompt: 'Sắp xếp lại các từ thành câu hoàn chỉnh:',
+            tokens: ['gọn gàng', 'Lớp học', 'rất', 'của em'],
+            answer: ['Lớp học', 'của em', 'rất', 'gọn gàng']
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    // Thầy/cô có thể dán trực tiếp URL Web App Google Apps Script vào đây (hoặc nhập trong nút Cài đặt trên giao diện)
+    const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyaE-1Avz9etUW_jCV01ePFCMELYGXVwTFvHIPg4lPJLhtp56jiyb7oMs40RT2Ab8ih/exec';
+    const STORAGE_KEY = 'toan_lop_1_vui_hoc_scores_v1';
+    const SHEET_URL_KEY = 'toan_lop_1_vui_hoc_sheet_url_v1';
+
+    function loadSheetUrl() {
+      try { return localStorage.getItem(SHEET_URL_KEY) || DEFAULT_SHEET_URL; }
+      catch { return DEFAULT_SHEET_URL; }
+    }
+    function saveSheetUrl(url) {
+      try { localStorage.setItem(SHEET_URL_KEY, url.trim()); } catch {}
+    }
+    function loadBestScores() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveBestScore(examId, score) {
+      try {
+        const cur = loadBestScores();
+        if (cur[examId] === undefined || score > cur[examId]) {
+          cur[examId] = score;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
+        }
+      } catch {}
+    }
+
+    const state = {
+      view: 'home', // 'home' | 'quiz' | 'result'
+      subject: 'toan', // 'toan' | 'tv'
+      studentName: '',
+      studentClass: '',
+      sheetUrl: loadSheetUrl(),
+      showSettings: false,
+      submitStatus: 'idle',
+      examIndex: 0,
+      qIndex: 0,
+      answers: {},
+      checked: {},
+      activeSlot: null,
+      countedSet: {},
+      bestScores: loadBestScores()
+    };
+
+    function examList() { return state.subject === 'tv' ? TV_EXAMS : EXAMS; }
+    function currentExam() { return examList()[state.examIndex]; }
+    function currentQ() { return currentExam().questions[state.qIndex]; }
+    function examMaxScore(exam) { return exam.questions.reduce((acc, q) => acc + q.points, 0); }
+    function scoreKey(subject, examId) { return `${subject}_${examId}`; }
+
+    function initDefaultAnswer(q) {
+      if (q.type === 'tf') return [null, null, null];
+      if (q.type === 'sort' || q.type === 'tv_sort_sent') return [];
+      if (q.type === 'calc4' || q.type === 'tv_match' || q.type === 'tv_fill_sound') return [null, null, null, null];
+      if (q.type === 'pyramid') return { m0: null, b2: null, top: null };
+      if (q.type === 'compare' || q.type === 'tv_fill_word') return [null, null];
+      if (q.type === 'picture_eq') return { a: null, op: '+', b: null, c: null };
+      return null;
+    }
+
+    function getAnswer(qIdx) {
+      const q = currentExam().questions[qIdx];
+      if (state.answers[qIdx] === undefined) {
+        state.answers[qIdx] = initDefaultAnswer(q);
+      }
+      return state.answers[qIdx];
+    }
+
+    function startExam(idx) {
+      sfxClick();
+      state.examIndex = idx;
+      state.qIndex = 0;
+      state.answers = {};
+      state.checked = {};
+      state.countedSet = {};
+      state.activeSlot = defaultSlotFor(examList()[idx].questions[0]);
+      state.view = 'quiz';
+      render();
+    }
+
+    function defaultSlotFor(q) {
+      if (q.type === 'calc4' || q.type === 'tv_match') return 0;
+      if (q.type === 'pyramid') return 'm0';
+      if (q.type === 'picture_eq') return 'a';
+      return null;
+    }
+
+    function goQuestion(idx) {
+      sfxClick();
+      state.qIndex = idx;
+      state.countedSet = {};
+      state.activeSlot = defaultSlotFor(currentQ());
+      render();
+    }
+
+    // =========================================================================
+    // 5. GRADING ENGINE (Exact Rubric Alignment)
+    // =========================================================================
+    function evaluateQuestion(q, ans) {
+      let score = 0;
+      let msg = '';
+      if (q.type === 'count' || q.type === 'between' || q.type === 'solid') {
+        if (ans === q.answer) {
+          score = q.points;
+          msg = 'Chính xác! Bé giỏi quá!';
+        } else {
+          msg = `Chưa đúng rồi! Đáp án đúng là: ${q.answer}`;
+        }
+      } else if (q.type === 'tf') {
+        let right = 0;
+        q.items.forEach((it, i) => { if (ans[i] === it.answer) right++; });
+        score = right * 0.5;
+        msg = right === 3
+          ? 'Tuyệt vời! Bé chọn đúng cả 3 ý!'
+          : `Bé làm đúng ${right}/3 ý! Xem lại ô màu xanh nhé.`;
+      } else if (q.type === 'bond') {
+        const expected = q[q.missing];
+        if (Number(ans) === expected) {
+          score = q.points;
+          msg = 'Xuất sắc! Bé tách – gộp số thật nhanh!';
+        } else {
+          msg = `Số còn thiếu là ${expected} nhé bé!`;
+        }
+      } else if (q.type === 'sort') {
+        const ok = ans.length === q.answer.length && ans.every((v, i) => v === q.answer[i]);
+        if (ok) {
+          score = q.points;
+          msg = 'Chính xác! Bé xếp thứ tự chuẩn quá!';
+        } else {
+          msg = `Thứ tự đúng là: ${q.answer.join(', ')}`;
+        }
+      } else if (q.type === 'calc4') {
+        let right = 0;
+        q.items.forEach((it, i) => { if (ans[i] !== null && Number(ans[i]) === it.answer) right++; });
+        score = right * 0.25;
+        msg = right === 4
+          ? 'Siêu đỉnh! Bé tính đúng hết 4 phép tính!'
+          : `Bé tính đúng ${right}/4 phép tính!`;
+      } else if (q.type === 'pyramid') {
+        const expM0 = q.b0 + q.b1;
+        const expB2 = q.b2;
+        const expTop = (q.b0 + q.b1) + (q.b1 + q.b2);
+        if (ans.m0 !== null && Number(ans.m0) === expM0) score += 0.25;
+        if (ans.b2 !== null && Number(ans.b2) === expB2) score += 0.25;
+        if (ans.top !== null && Number(ans.top) === expTop) score += 0.5;
+        msg = score === 1
+          ? 'Thật tuyệt vời! Bé giải đúng cả tháp số!'
+          : `Đáp án tháp số: ô giữa trái ${expM0}, ô đáy phải ${expB2}, ô đỉnh ${expTop}.`;
+      } else if (q.type === 'compare') {
+        let right = 0;
+        q.items.forEach((it, i) => { if (ans[i] === it.answer) right++; });
+        score = right * 0.5;
+        msg = right === 2
+          ? 'Giỏi lắm! Bé so sánh đúng cả hai câu!'
+          : `Bé làm đúng ${right}/2 câu so sánh!`;
+      } else if (q.type === 'picture_eq') {
+        const tot = q.nLeft + q.nRight;
+        const a = Number(ans.a), b = Number(ans.b), c = Number(ans.c);
+        const valid = (
+          ans.a !== null && ans.b !== null && ans.c !== null && (
+            (ans.op === '+' && ((a === q.nLeft && b === q.nRight) || (a === q.nRight && b === q.nLeft)) && c === tot) ||
+            (ans.op === '–' && a === tot && ((b === q.nLeft && c === q.nRight) || (b === q.nRight && c === q.nLeft)))
+          )
+        );
+        if (valid) {
+          score = q.points;
+          msg = 'Hoàn hảo! Phép tính của bé rất chính xác!';
+        } else {
+          msg = `Gợi ý phép tính đúng: ${q.nLeft} + ${q.nRight} = ${tot} (hoặc ${tot} – ${q.nLeft} = ${q.nRight})`;
+        }
+      } else if (q.type === 'tv_match') {
+        let right = 0;
+        q.pairs.forEach((p, i) => { if (ans[i] === p.word) right++; });
+        score = right * 0.25;
+        msg = right === 4
+          ? 'Tuyệt vời! Bé nối đúng hết cả 4 hình!'
+          : `Bé nối đúng ${right}/4 hình! Xem đáp án màu xanh nhé.`;
+      } else if (q.type === 'tv_mcq') {
+        if (ans === q.answer) {
+          score = q.points;
+          msg = 'Chính xác! Bé đọc hiểu rất tốt!';
+        } else {
+          msg = `Đáp án đúng là: ${q.options[q.answer]}`;
+        }
+      } else if (q.type === 'tv_fill_sound') {
+        let right = 0;
+        q.items.forEach((it, i) => { if (ans[i] === it.answer) right++; });
+        score = right * 0.25;
+        msg = right === 4
+          ? 'Xuất sắc! Bé điền đúng chính tả cả 4 từ!'
+          : `Bé điền đúng ${right}/4 từ!`;
+      } else if (q.type === 'tv_fill_word') {
+        let right = 0;
+        q.items.forEach((it, i) => { if (ans[i] === it.answer) right++; });
+        score = right * 0.5;
+        msg = right === 2
+          ? 'Giỏi quá! Bé điền đúng cả 2 câu!'
+          : `Bé điền đúng ${right}/2 câu!`;
+      } else if (q.type === 'tv_sort_sent') {
+        const ok = ans.length === q.answer.length && ans.every((v, i) => v === q.answer[i]);
+        if (ok) {
+          score = q.points;
+          msg = 'Hoàn hảo! Bé ghép thành câu rất hay!';
+        } else {
+          msg = `Câu đúng là: ${q.answer.join(' ')}.`;
+        }
+      }
+      return { score, max: q.points, isFull: score === q.points, message: msg };
+    }
+
+    function isAnswerComplete(q, ans) {
+      if (q.type === 'count' || q.type === 'between' || q.type === 'solid' || q.type === 'bond') return ans !== null;
+      if (q.type === 'tf') return ans.every(v => v !== null);
+      if (q.type === 'sort') return ans.length === 4;
+      if (q.type === 'calc4') return ans.every(v => v !== null);
+      if (q.type === 'pyramid') return ans.m0 !== null && ans.b2 !== null && ans.top !== null;
+      if (q.type === 'compare') return ans.every(v => v !== null);
+      if (q.type === 'picture_eq') return ans.a !== null && ans.b !== null && ans.c !== null;
+      if (q.type === 'tv_mcq') return ans !== null;
+      if (q.type === 'tv_match' || q.type === 'tv_fill_sound' || q.type === 'tv_fill_word') return ans.every(v => v !== null);
+      if (q.type === 'tv_sort_sent') return ans.length === q.tokens.length;
+      return false;
+    }
+
+    function checkCurrentQuestion() {
+      const q = currentQ();
+      const ans = getAnswer(state.qIndex);
+      const res = evaluateQuestion(q, ans);
+      state.checked[state.qIndex] = res;
+      if (res.isFull) sfxCorrect(); else sfxWrong();
+      render();
+    }
+
+    async function submitResultToSheet() {
+      const url = (state.sheetUrl || '').trim();
+      if (!url || !url.startsWith('https://')) {
+        state.submitStatus = 'no_url';
+        render();
+        return;
+      }
+      const exam = currentExam();
+      let total = 0;
+      let fullCorrectCount = 0;
+      const details = exam.questions.map((q, idx) => {
+        const r = state.checked[idx] || { score: 0, max: q.points, isFull: false };
+        total += r.score;
+        if (r.isFull) fullCorrectCount++;
+        return `C${q.id}: ${formatScore(r.score)}/${formatScore(r.max)}`;
+      });
+
+      const payload = {
+        studentName: state.studentName.trim() || 'Bé chăm ngoan',
+        studentClass: state.studentClass.trim() || 'Lớp 1',
+        examTitle: `${state.subject === 'tv' ? 'Tiếng Việt' : 'Toán'} - ${exam.title}`,
+        totalScore: Number(total.toFixed(2)),
+        fullCorrect: fullCorrectCount,
+        totalQuestions: exam.questions.length,
+        details: details.join(' | ')
+      };
+
+      state.submitStatus = 'sending';
+      render();
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        state.submitStatus = 'sent';
+      } catch (err) {
+        state.submitStatus = 'error';
+      }
+      render();
+    }
+
+    function finishExam() {
+      const exam = currentExam();
+      let total = 0;
+      exam.questions.forEach((q, idx) => {
+        if (!state.checked[idx]) {
+          state.checked[idx] = evaluateQuestion(q, getAnswer(idx));
+        }
+        total += state.checked[idx].score;
+      });
+      const maxPts = examMaxScore(exam);
+      saveBestScore(scoreKey(state.subject, exam.id), total);
+      state.bestScores = loadBestScores();
+      state.submitStatus = 'idle';
+      state.view = 'result';
+      sfxWin();
+      render();
+      if (typeof confetti === 'function' && (total / maxPts) >= 0.7) {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+      submitResultToSheet();
+    }
+
+    // =========================================================================
+    // 6. RENDERING VIEWS
+    // =========================================================================
+    function formatScore(val) {
+      return Number.isInteger(val) ? String(val) : val.toFixed(2).replace(/0$/, '').replace('.', ',');
+    }
+
+    function renderHome() {
+      const list = examList();
+      const maxPts = state.subject === 'tv' ? 6 : 10;
+      const cards = list.map((ex, i) => {
+        const best = state.bestScores[scoreKey(state.subject, ex.id)] ?? (state.subject === 'toan' ? state.bestScores[ex.id] : undefined);
+        const badge = best !== undefined
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">⭐ ${formatScore(best)}/${maxPts}</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">Chưa làm</span>`;
+        return `
+          <button data-start-exam="${i}" class="btn-3d kid-card p-4 text-left hover:border-blue-400 hover:-translate-y-1 flex flex-col justify-between gap-3 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${ex.badgeColor} text-white font-black text-xl flex items-center justify-center shadow">
+                ${ex.id}
+              </div>
+              ${badge}
+            </div>
+            <div>
+              <div class="text-xl font-black text-slate-800">${ex.title}</div>
+              <div class="text-sm font-bold text-slate-500">${ex.subtitle}</div>
+            </div>
+            <div class="text-sm font-extrabold text-blue-600 flex items-center gap-1">
+              Bắt đầu làm bài <span>→</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="space-y-5 pop-in">
+          <div class="kid-card p-5 sm:p-7 bg-gradient-to-r from-sky-50 via-white to-amber-50">
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+              ${svgBee('happy')}
+              <div class="flex-1">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-900 font-extrabold text-xs tracking-wide mb-1">
+                  LỚP 1 • GV: Lê Gia Nghi
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-800 leading-tight">
+                  Bé Vui Học Toán &amp; Tiếng Việt HKI
+                </h1>
+                <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">
+                  Chọn môn học và một đề bên dưới để cùng bạn ong ôn tập thật vui nhé!
+                </p>
+              </div>
+              <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                <button id="toggleSoundBtn" class="btn-3d px-3.5 py-2 rounded-2xl bg-white border-2 border-sky-200 font-extrabold text-slate-700 text-sm">
+                  ${soundEnabled ? '🔊 Bật tiếng' : '🔇 Tắt tiếng'}
+                </button>
+                <button id="openSettingsBtn" class="btn-3d px-3.5 py-2 rounded-2xl ${state.sheetUrl ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-white border-sky-200 text-slate-700'} border-2 font-extrabold text-sm">
+                  ⚙️ ${state.sheetUrl ? 'Đã gắn Sheet ✓' : 'Gắn Google Sheet'}
+                </button>
+              </div>
+            </div>
+            <div class="mt-4 pt-4 border-t-2 border-dashed border-sky-100 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+              <div class="sm:col-span-2 flex items-center gap-2">
+                <label for="studentNameInput" class="font-extrabold text-slate-700 text-sm whitespace-nowrap">Tên của bé:</label>
+                <input id="studentNameInput" type="text" maxlength="35" placeholder="Ví dụ: Nguyễn Minh An..." value="${state.studentName.replace(/"/g, '&quot;')}"
+                  class="w-full px-4 py-2 rounded-2xl border-2 border-sky-200 focus:border-blue-400 focus:outline-none font-bold text-slate-800 bg-white" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="studentClassInput" class="font-extrabold text-slate-700 text-sm whitespace-nowrap">Lớp:</label>
+                <input id="studentClassInput" type="text" maxlength="12" placeholder="1A" value="${state.studentClass.replace(/"/g, '&quot;')}"
+                  class="w-full px-4 py-2 rounded-2xl border-2 border-sky-200 focus:border-blue-400 focus:outline-none font-bold text-slate-800 bg-white" />
+              </div>
+            </div>
+          </div>
+          ${state.showSettings ? `
+          <div class="kid-card p-5 bg-sky-50/90 border-blue-300 space-y-3 pop-in">
+            <div class="flex items-center justify-between">
+              <h2 class="font-black text-blue-900 text-base">⚙️ Kết nối Google Sheets (dành cho giáo viên)</h2>
+              <button id="closeSettingsBtn" class="px-2.5 py-1 rounded-xl bg-white border border-sky-200 font-extrabold text-slate-600 text-sm">Đóng ✕</button>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">
+              Dán URL Ứng dụng web (kết thúc bằng <code>/exec</code>) từ Google Apps Script vào ô bên dưới để tự động lưu tên, lớp và điểm của học sinh sau khi làm xong.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${state.sheetUrl.replace(/"/g, '&quot;')}"
+                class="flex-1 px-4 py-2.5 rounded-2xl border-2 border-blue-200 focus:border-blue-500 focus:outline-none font-bold text-sm text-slate-800 bg-white" />
+              <button id="saveSheetUrlBtn" class="btn-3d btn-green px-5 py-2.5 rounded-2xl font-black text-sm shrink-0">Lưu URL</button>
+            </div>
+          </div>` : ''}
+
+          <div class="grid grid-cols-2 gap-3">
+            <button data-switch-subject="toan" class="btn-3d py-3.5 px-4 rounded-2xl border-3 font-black text-base sm:text-lg flex items-center justify-center gap-2 ${state.subject === 'toan' ? 'bg-blue-500 border-blue-600 text-white shadow-md' : 'bg-white border-sky-200 text-slate-700 hover:bg-sky-50'}">
+              🧮 Môn Toán <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(5 đề • 10 câu)</span>
+            </button>
+            <button data-switch-subject="tv" class="btn-3d py-3.5 px-4 rounded-2xl border-3 font-black text-base sm:text-lg flex items-center justify-center gap-2 ${state.subject === 'tv' ? 'bg-rose-500 border-rose-600 text-white shadow-md' : 'bg-white border-rose-200 text-slate-700 hover:bg-rose-50'}">
+              📖 Tiếng Việt <span class="text-xs font-extrabold opacity-85 hidden sm:inline">(5 đề • 6 câu)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNumpad(disabled) {
+      const nums = [0,1,2,3,4,5,6,7,8,9,10];
+      return `
+        <div class="mt-4 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+          <div class="text-xs font-extrabold text-sky-700 uppercase tracking-wide mb-2 text-center">
+            Bấm chọn số ở đây nhé bé:
+          </div>
+          <div class="grid grid-cols-6 gap-2 max-w-md mx-auto">
+            ${nums.map(n => `
+              <button data-numpad="${n}" ${disabled ? 'disabled' : ''} class="numpad-key py-2.5 text-xl sm:text-2xl ${disabled ? 'opacity-50 cursor-not-allowed' : ''}">
+                ${n}
+              </button>`).join('')}
+            <button data-numpad="clear" ${disabled ? 'disabled' : ''} class="numpad-key py-2.5 text-base bg-rose-50 border-rose-200 text-rose-600 ${disabled ? 'opacity-50 cursor-not-allowed' : ''}">
+              Xóa
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderQuestionBody(q, ans, chk) {
+      const locked = !!chk;
+
+      // 1. COUNT
+      if (q.type === 'count') {
+        const itemsHtml = Array.from({ length: q.count }).map((_, i) => {
+          const num = state.countedSet[i];
+          return `
+            <div data-count-tap="${i}" class="count-item inline-flex items-center justify-center p-1.5 rounded-2xl ${num ? 'bg-amber-100 ring-2 ring-amber-400' : 'hover:bg-sky-50'}">
+              ${svgIcon(q.icon)}
+              ${num ? `<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-orange-500 text-white font-black text-xs flex items-center justify-center shadow">${num}</span>` : ''}
+            </div>`;
+        }).join('');
+        const letters = ['A', 'B', 'C'];
+        return `
+          <div class="bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-4 mb-4">
+            <div class="text-xs font-extrabold text-amber-700 text-center mb-2">👆 Mẹo: Bé chạm vào từng hình để đếm 1, 2, 3... nhé!</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">${itemsHtml}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            ${q.options.map((opt, idx) => {
+              let cls = 'choice-tile';
+              if (locked) {
+                if (opt === q.answer) cls += ' correct';
+                else if (ans === opt) cls += ' wrong';
+              } else if (ans === opt) cls += ' selected';
+              return `<button data-pick="${opt}" ${locked ? 'disabled' : ''} class="${cls} rounded-2xl py-3.5 text-xl sm:text-2xl font-black">
+                <span class="text-sm font-extrabold opacity-70 mr-1">${letters[idx]}.</span>${opt}
+              </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // 2. BETWEEN
+      if (q.type === 'between') {
+        const slotCls = locked ? (ans === q.answer ? 'correct' : 'wrong') : (ans !== null ? 'filled' : 'active-slot');
+        return `
+          <div class="flex items-center justify-center gap-3 sm:gap-5 my-5 text-3xl sm:text-4xl font-black text-slate-800">
+            <span class="px-4 py-2 rounded-2xl bg-sky-100 text-sky-900">${q.left}</span>
+            <span class="text-blue-500">&lt;</span>
+            <span class="slot-box ${slotCls} w-20 h-16 rounded-2xl inline-flex items-center justify-center text-3xl font-black">
+              ${ans !== null ? ans : '?'}
+            </span>
+            <span class="text-blue-500">&lt;</span>
+            <span class="px-4 py-2 rounded-2xl bg-sky-100 text-sky-900">${q.right}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto mt-4">
+            ${q.options.map(opt => {
+              let cls = 'choice-tile';
+              if (locked) {
+                if (opt === q.answer) cls += ' correct';
+                else if (ans === opt) cls += ' wrong';
+              } else if (ans === opt) cls += ' selected';
+              return `<button data-pick="${opt}" ${locked ? 'disabled' : ''} class="${cls} rounded-2xl py-3.5 text-2xl font-black">${opt}</button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // 3. TRUE / FALSE GEOMETRY
+      if (q.type === 'tf') {
+        const letters = ['A', 'B', 'C'];
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="bg-sky-50/70 border-2 border-sky-200 rounded-3xl p-3 flex items-center justify-center">
+              ${svgScene(q.scene)}
+            </div>
+            <div class="space-y-3">
+              ${q.items.map((it, idx) => {
+                const val = ans[idx];
+                const tCls = locked
+                  ? (it.answer === true ? 'correct' : (val === true ? 'wrong' : ''))
+                  : (val === true ? 'selected' : '');
+                const fCls = locked
+                  ? (it.answer === false ? 'correct' : (val === false ? 'wrong' : ''))
+                  : (val === false ? 'selected' : '');
+                return `
+                  <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3">
+                    <div class="font-extrabold text-slate-800 text-base mb-2">${letters[idx]}. ${it.text}</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button data-tf="${idx}:true" ${locked ? 'disabled' : ''} class="choice-tile ${tCls} rounded-xl py-2 font-black text-base">Đúng (đ)</button>
+                      <button data-tf="${idx}:false" ${locked ? 'disabled' : ''} class="choice-tile ${fCls} rounded-xl py-2 font-black text-base">Sai (s)</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      // 4. SOLID SHAPE
+      if (q.type === 'solid') {
+        const opts = ['Khối lập phương', 'Khối hộp chữ nhật'];
+        return `
+          <div class="bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-4 mb-5 flex justify-center">
+            ${svgSolid(q.solid)}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+            ${opts.map(opt => {
+              let cls = 'choice-tile';
+              if (locked) {
+                if (opt === q.answer) cls += ' correct';
+                else if (ans === opt) cls += ' wrong';
+              } else if (ans === opt) cls += ' selected';
+              return `<button data-pick-str="${opt}" ${locked ? 'disabled' : ''} class="${cls} rounded-2xl py-4 px-4 text-lg sm:text-xl font-black">${opt}</button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // 5. NUMBER BOND
+      if (q.type === 'bond') {
+        const expected = q[q.missing];
+        const slotVal = (slot) => slot === q.missing ? (ans !== null ? ans : '?') : q[slot];
+        const slotStyle = (slot) => {
+          if (slot !== q.missing) return 'bg-white border-slate-700 text-slate-800';
+          if (locked) return Number(ans) === expected ? 'bg-green-100 border-green-500 text-green-700' : 'bg-rose-100 border-rose-500 text-rose-700';
+          return ans !== null ? 'bg-blue-100 border-blue-500 text-blue-800' : 'bg-amber-100 border-orange-500 text-orange-600 ring-4 ring-orange-200';
+        };
+        return `
+          <div class="flex justify-center my-2">
+            <div class="relative w-64 h-44">
+              <svg viewBox="0 0 260 176" class="w-full h-full">
+                <line x1="65" y1="88" x2="195" y2="42" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                <line x1="65" y1="88" x2="195" y2="134" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute left-[25px] top-[48px] w-20 h-20 rounded-full border-4 flex items-center justify-center text-3xl font-black ${slotStyle('main')}">${slotVal('main')}</div>
+              <div class="absolute right-[25px] top-[6px] w-[72px] h-[72px] rounded-full border-4 flex items-center justify-center text-3xl font-black ${slotStyle('top')}">${slotVal('top')}</div>
+              <div class="absolute right-[25px] bottom-[6px] w-[72px] h-[72px] rounded-full border-4 flex items-center justify-center text-3xl font-black ${slotStyle('bot')}">${slotVal('bot')}</div>
+            </div>
+          </div>
+          ${renderNumpad(locked)}`;
+      }
+
+      // 6. SORT 4 NUMBERS
+      if (q.type === 'sort') {
+        const dirBadge = q.dir === 'asc'
+          ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm">Từ bé đến lớn 📈</span>'
+          : '<span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-extrabold text-sm">Từ lớn đến bé 📉</span>';
+        return `
+          <div class="text-center mb-4">${dirBadge}</div>
+          <div class="text-xs font-bold text-slate-500 text-center mb-2">Bé chạm vào từng số bên dưới để xếp lên các ô trống nhé:</div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto mb-5">
+            ${[0,1,2,3].map(idx => {
+              const v = ans[idx];
+              let cls = 'slot-box';
+              if (locked) cls += (v === q.answer[idx] ? ' correct' : ' wrong');
+              else if (v !== undefined) cls += ' filled cursor-pointer';
+              return `<button data-sort-remove="${idx}" ${locked || v === undefined ? 'disabled' : ''} class="${cls} h-16 rounded-2xl text-2xl sm:text-3xl font-black flex items-center justify-center">
+                ${v !== undefined ? v : (idx + 1) + '?'}
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+            ${q.numbers.map(n => {
+              const used = ans.includes(n);
+              return `<button data-sort-add="${n}" ${locked || used ? 'disabled' : ''} class="choice-tile rounded-2xl py-3.5 text-2xl sm:text-3xl font-black ${used ? 'opacity-30 cursor-not-allowed' : ''}">
+                ${n}
+              </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // 7. CALC 4
+      if (q.type === 'calc4') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+            ${q.items.map((it, idx) => {
+              const val = ans[idx];
+              let sCls = 'slot-box';
+              if (locked) sCls += (val !== null && Number(val) === it.answer ? ' correct' : ' wrong');
+              else if (state.activeSlot === idx) sCls += ' active-slot';
+              else if (val !== null) sCls += ' filled';
+              return `
+                <button data-select-slot="${idx}" ${locked ? 'disabled' : ''} class="flex items-center justify-between bg-slate-50 border-2 ${state.activeSlot === idx && !locked ? 'border-orange-400 bg-orange-50' : 'border-slate-200'} rounded-2xl px-4 py-3 text-left">
+                  <span class="text-xl sm:text-2xl font-black text-slate-800">${it.expr}</span>
+                  <span class="${sCls} w-16 h-12 rounded-xl inline-flex items-center justify-center text-2xl font-black">
+                    ${val !== null ? val : '?'}
+                  </span>
+                </button>`;
+            }).join('')}
+          </div>
+          ${renderNumpad(locked)}`;
+      }
+
+      // 8. PYRAMID
+      if (q.type === 'pyramid') {
+        const expM0 = q.b0 + q.b1;
+        const expM1 = q.b1 + q.b2;
+        const expTop = expM0 + expM1;
+        const boxCls = (key, exp) => {
+          if (locked) return (ans[key] !== null && Number(ans[key]) === exp) ? 'slot-box correct' : 'slot-box wrong';
+          if (state.activeSlot === key) return 'slot-box active-slot';
+          return ans[key] !== null ? 'slot-box filled' : 'slot-box';
+        };
+        return `
+          <div class="flex flex-col items-center gap-1.5 my-2">
+            <div class="flex justify-center">
+              <button data-select-slot="top" ${locked ? 'disabled' : ''} class="${boxCls('top', expTop)} w-24 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">
+                ${ans.top !== null ? ans.top : '?'}
+              </button>
+            </div>
+            <div class="flex justify-center gap-1.5">
+              <button data-select-slot="m0" ${locked ? 'disabled' : ''} class="${boxCls('m0', expM0)} w-24 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">
+                ${ans.m0 !== null ? ans.m0 : '?'}
+              </button>
+              <div class="w-24 h-14 rounded-2xl bg-sky-100 border-3 border-sky-300 text-sky-900 text-2xl font-black flex items-center justify-center">
+                ${expM1}
+              </div>
+            </div>
+            <div class="flex justify-center gap-1.5">
+              <div class="w-24 h-14 rounded-2xl bg-sky-100 border-3 border-sky-300 text-sky-900 text-2xl font-black flex items-center justify-center">
+                ${q.b0}
+              </div>
+              <div class="w-24 h-14 rounded-2xl bg-sky-100 border-3 border-sky-300 text-sky-900 text-2xl font-black flex items-center justify-center">
+                ${q.b1}
+              </div>
+              <button data-select-slot="b2" ${locked ? 'disabled' : ''} class="${boxCls('b2', q.b2)} w-24 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">
+                ${ans.b2 !== null ? ans.b2 : '?'}
+              </button>
+            </div>
+          </div>
+          ${renderNumpad(locked)}`;
+      }
+
+      // 9. COMPARE
+      if (q.type === 'compare') {
+        const signs = ['>', '=', '<'];
+        return `
+          <div class="space-y-4 max-w-md mx-auto">
+            ${q.items.map((it, idx) => {
+              const val = ans[idx];
+              const sCls = locked ? (val === it.answer ? 'correct' : 'wrong') : (val ? 'filled' : 'active-slot');
+              return `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                  <div class="flex items-center justify-center gap-4 text-2xl sm:text-3xl font-black text-slate-800 mb-3">
+                    <span class="px-3 py-1 rounded-xl bg-white border-2 border-slate-200">${it.left}</span>
+                    <span class="slot-box ${sCls} w-14 h-12 rounded-xl inline-flex items-center justify-center text-2xl font-black">${val || '?'}</span>
+                    <span class="px-3 py-1 rounded-xl bg-white border-2 border-slate-200">${it.right}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${signs.map(sg => {
+                      let cls = 'choice-tile';
+                      if (locked) {
+                        if (sg === it.answer) cls += ' correct';
+                        else if (val === sg) cls += ' wrong';
+                      } else if (val === sg) cls += ' selected';
+                      return `<button data-cmp="${idx}:${sg}" ${locked ? 'disabled' : ''} class="${cls} rounded-xl py-2.5 text-2xl font-black">${sg}</button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // 10. PICTURE EQUATION
+      if (q.type === 'picture_eq') {
+        const leftGroup = Array.from({ length: q.nLeft }).map(() => svgIcon(q.leftIcon)).join('');
+        const rightGroup = Array.from({ length: q.nRight }).map(() => svgIcon(q.rightIcon)).join('');
+        const sCls = (k) => {
+          if (locked) return chk.isFull ? 'slot-box correct' : 'slot-box wrong';
+          if (state.activeSlot === k) return 'slot-box active-slot';
+          return ans[k] !== null ? 'slot-box filled' : 'slot-box';
+        };
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-3xl p-3 flex flex-wrap items-center justify-center gap-1.5">
+              ${leftGroup}
+            </div>
+            <div class="bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-3xl p-3 flex flex-wrap items-center justify-center gap-1.5">
+              ${rightGroup}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-3">
+            <button data-select-slot="a" ${locked ? 'disabled' : ''} class="${sCls('a')} w-16 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">${ans.a !== null ? ans.a : '?'}</button>
+            <div class="flex flex-col gap-1">
+              <button data-eq-op="+" ${locked ? 'disabled' : ''} class="choice-tile ${ans.op === '+' ? 'selected' : ''} w-12 h-9 rounded-xl text-xl font-black">+</button>
+              <button data-eq-op="–" ${locked ? 'disabled' : ''} class="choice-tile ${ans.op === '–' ? 'selected' : ''} w-12 h-9 rounded-xl text-xl font-black">–</button>
+            </div>
+            <button data-select-slot="b" ${locked ? 'disabled' : ''} class="${sCls('b')} w-16 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">${ans.b !== null ? ans.b : '?'}</button>
+            <span class="text-3xl font-black text-slate-700">=</span>
+            <button data-select-slot="c" ${locked ? 'disabled' : ''} class="${sCls('c')} w-16 h-14 rounded-2xl text-2xl font-black flex items-center justify-center">${ans.c !== null ? ans.c : '?'}</button>
+          </div>
+          ${renderNumpad(locked)}`;
+      }
+
+      // TV 1: MATCH PICTURES WITH WORDS
+      if (q.type === 'tv_match') {
+        return `
+          <div class="text-xs font-extrabold text-sky-700 text-center mb-3">
+            👆 Mẹo: Bé bấm vào 1 khung hình rồi bấm vào thẻ từ tương ứng bên dưới nhé!
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            ${q.pairs.map((p, idx) => {
+              const chosen = ans[idx];
+              let borderCls = 'border-slate-200 bg-white';
+              if (locked) borderCls = chosen === p.word ? 'border-green-500 bg-green-50' : 'border-rose-400 bg-rose-50';
+              else if (state.activeSlot === idx) borderCls = 'border-orange-500 bg-orange-50 ring-4 ring-orange-200';
+              else if (chosen) borderCls = 'border-blue-400 bg-blue-50';
+              return `
+                <button data-select-slot="${idx}" ${locked ? 'disabled' : ''} class="border-3 ${borderCls} rounded-2xl p-3 flex flex-col items-center gap-2 transition">
+                  <div class="h-16 flex items-center justify-center">${svgIcon(p.icon)}</div>
+                  <div class="w-full py-1.5 px-2 rounded-xl text-sm font-black text-center ${chosen ? 'bg-white text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-400'}">
+                    ${chosen || 'Chọn từ...'}
+                  </div>
+                  ${locked && chosen !== p.word ? `<div class="text-xs font-extrabold text-emerald-700">Đúng: ${p.word}</div>` : ''}
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto">
+            ${q.wordChoices.map(w => {
+              const used = ans.includes(w);
+              return `<button data-tv-word="${w}" ${locked ? 'disabled' : ''} class="choice-tile rounded-2xl py-3 px-2 text-base sm:text-lg font-black ${used && !locked ? 'opacity-50' : ''}">
+                ${w}
+              </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // TV 2: READING COMPREHENSION MCQ
+      if (q.type === 'tv_mcq') {
+        const letters = ['A', 'B', 'C'];
+        return `
+          <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-3xl p-4 sm:p-5 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="text-lg font-black text-emerald-900">📖 ${q.passageTitle}</div>
+              <button id="speakPassageBtn" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-800 font-extrabold text-xs">
+                🗣️ Nghe đọc bài
+              </button>
+            </div>
+            <p class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">${q.passage}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => {
+              let cls = 'choice-tile';
+              if (locked) {
+                if (idx === q.answer) cls += ' correct';
+                else if (ans === idx) cls += ' wrong';
+              } else if (ans === idx) cls += ' selected';
+              return `<button data-pick="${idx}" ${locked ? 'disabled' : ''} class="${cls} w-full rounded-2xl py-3.5 px-4 text-left text-base sm:text-lg font-extrabold flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-800 font-black flex items-center justify-center shrink-0">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // TV 3: FILL SOUND (g/gh, ng/ngh, c/k)
+      if (q.type === 'tv_fill_sound') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+            ${q.items.map((it, idx) => {
+              const val = ans[idx];
+              return `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 flex flex-col items-center gap-2.5">
+                  <div class="text-xl sm:text-2xl font-black text-slate-800">
+                    ${it.before}<span class="inline-block min-w-[2.4rem] text-center px-1.5 mx-0.5 rounded-lg border-b-4 ${locked ? (val === it.answer ? 'bg-green-100 border-green-500 text-green-700' : 'bg-rose-100 border-rose-500 text-rose-700') : 'bg-amber-100 border-orange-400 text-blue-700'}">${val || '...'}</span>${it.after}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 w-full">
+                    ${q.choices.map(ch => {
+                      let cls = 'choice-tile';
+                      if (locked) {
+                        if (ch === it.answer) cls += ' correct';
+                        else if (val === ch) cls += ' wrong';
+                      } else if (val === ch) cls += ' selected';
+                      return `<button data-tv-sound="${idx}:${ch}" ${locked ? 'disabled' : ''} class="${cls} rounded-xl py-2 text-lg font-black">${ch}</button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // TV 4: FILL WORD INTO SENTENCES
+      if (q.type === 'tv_fill_word') {
+        return `
+          <div class="space-y-4">
+            ${q.items.map((it, idx) => {
+              const val = ans[idx];
+              return `
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4">
+                  <div class="text-base sm:text-lg font-extrabold text-slate-800 mb-3 leading-relaxed">
+                    ${idx + 1}. ${it.before}<span class="inline-block px-3 py-0.5 mx-1 rounded-xl border-2 ${locked ? (val === it.answer ? 'bg-green-100 border-green-500 text-green-800' : 'bg-rose-100 border-rose-500 text-rose-700') : 'bg-amber-100 border-orange-400 text-blue-800'} font-black">${val || '............'}</span>${it.after}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 max-w-md">
+                    ${q.choices.map(ch => {
+                      let cls = 'choice-tile';
+                      if (locked) {
+                        if (ch === it.answer) cls += ' correct';
+                        else if (val === ch) cls += ' wrong';
+                      } else if (val === ch) cls += ' selected';
+                      return `<button data-tv-fword="${idx}:${ch}" ${locked ? 'disabled' : ''} class="${cls} rounded-xl py-2.5 px-3 text-base font-black">${ch}</button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      // TV 5: SORT TOKENS INTO SENTENCE
+      if (q.type === 'tv_sort_sent') {
+        return `
+          <div class="text-xs font-bold text-slate-500 text-center mb-3">
+            Bé chạm lần lượt vào các thẻ từ bên dưới để ghép thành câu (chạm lại thẻ đã ghép để bỏ ra):
+          </div>
+          <div class="min-h-[68px] p-3 rounded-2xl border-3 border-dashed ${locked ? (chk.isFull ? 'border-green-400 bg-green-50' : 'border-rose-400 bg-rose-50') : 'border-sky-300 bg-sky-50/70'} flex flex-wrap items-center justify-center gap-2 mb-4">
+            ${ans.length === 0 ? '<span class="text-slate-400 font-bold text-sm">Câu của bé sẽ hiện ở đây...</span>' : ans.map((tok, idx) => `
+              <button data-tv-sent-remove="${idx}" ${locked ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-blue-600 text-white font-black text-base sm:text-lg shadow">
+                ${tok}
+              </button>`).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            ${q.tokens.map(tok => {
+              const used = ans.includes(tok);
+              return `<button data-tv-sent-add="${tok}" ${locked || used ? 'disabled' : ''} class="choice-tile rounded-2xl py-2.5 px-4 text-base sm:text-lg font-black ${used ? 'opacity-30 cursor-not-allowed' : ''}">
+                ${tok}
+              </button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      return '';
+    }
+
+    function renderQuiz() {
+      const exam = currentExam();
+      const q = currentQ();
+      const ans = getAnswer(state.qIndex);
+      const chk = state.checked[state.qIndex];
+      const complete = isAnswerComplete(q, ans);
+
+      let currentScore = 0;
+      Object.values(state.checked).forEach(r => { currentScore += r.score; });
+
+      const stepsHtml = exam.questions.map((item, idx) => {
+        const res = state.checked[idx];
+        let cls = 'bg-white border-sky-200 text-slate-600';
+        if (idx === state.qIndex) cls = 'bg-orange-500 border-orange-600 text-white scale-110 shadow';
+        else if (res && res.isFull) cls = 'bg-emerald-500 border-emerald-600 text-white';
+        else if (res && !res.isFull) cls = 'bg-rose-400 border-rose-500 text-white';
+        return `<button data-go-q="${idx}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 font-black text-sm transition ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      const feedbackHtml = chk ? `
+        <div class="mt-4 p-4 rounded-2xl border-2 flex items-center gap-3 pop-in ${chk.isFull ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-amber-50 border-amber-300 text-amber-900'}">
+          ${svgBee(chk.isFull ? 'happy' : 'wrong')}
+          <div>
+            <div class="font-black text-base sm:text-lg">${chk.message}</div>
+            <div class="text-sm font-bold opacity-80">Điểm câu này: ${formatScore(chk.score)} / ${formatScore(chk.max)} điểm</div>
+          </div>
+        </div>` : '';
+
+      const isLast = state.qIndex === exam.questions.length - 1;
+
+      return `
+        <div class="space-y-4 pop-in">
+          <!-- Top Bar -->
+          <div class="kid-card px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <button id="backHomeBtn" class="btn-3d px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 text-sm">
+              ← Chọn đề
+            </button>
+            <div class="font-black text-blue-700 text-base sm:text-lg">${state.subject === 'tv' ? 'Tiếng Việt' : 'Toán'} • ${exam.title} • Câu ${state.qIndex + 1}/${exam.questions.length}</div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-sm">⭐ ${formatScore(currentScore)}đ</span>
+              <button id="toggleSoundBtn" class="px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 font-bold text-sm" title="Bật/tắt âm thanh">
+                ${soundEnabled ? '🔊' : '🔇'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Dots -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            ${stepsHtml}
+          </div>
+
+          <!-- Main Question Card -->
+          <div class="kid-card p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs mb-1">
+                  Câu ${q.id} (${formatScore(q.points)} điểm)
+                </span>
+                <h2 class="text-lg sm:text-xl font-black text-slate-800">${q.prompt}</h2>
+              </div>
+              <button id="speakBtn" class="btn-3d shrink-0 px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm flex items-center gap-1" title="Nghe đọc đề">
+                🗣️ <span class="hidden sm:inline">Đọc đề</span>
+              </button>
+            </div>
+
+            ${renderQuestionBody(q, ans, chk)}
+            ${feedbackHtml}
+
+            <!-- Footer Actions -->
+            <div class="mt-6 pt-4 border-t-2 border-dashed border-sky-100 flex items-center justify-between gap-3">
+              <button id="prevBtn" ${state.qIndex === 0 ? 'disabled' : ''} class="btn-3d px-4 py-3 rounded-2xl bg-slate-100 font-extrabold text-slate-700 ${state.qIndex === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200'}">
+                ← Câu trước
+              </button>
+
+              ${!chk ? `
+                <button id="checkBtn" ${!complete ? 'disabled' : ''} class="btn-3d btn-green px-6 py-3 rounded-2xl font-black text-base sm:text-lg ${!complete ? 'opacity-45 cursor-not-allowed' : ''}">
+                  Kiểm tra ✓
+                </button>
+              ` : isLast ? `
+                <button id="finishBtn" class="btn-3d btn-primary px-6 py-3 rounded-2xl font-black text-base sm:text-lg">
+                  Xem kết quả 🎉
+                </button>
+              ` : `
+                <button id="nextBtn" class="btn-3d btn-blue px-6 py-3 rounded-2xl font-black text-base sm:text-lg">
+                  Câu tiếp theo →
+                </button>
+              `}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderResult() {
+      const exam = currentExam();
+      const maxPts = examMaxScore(exam);
+      const subjLabel = state.subject === 'tv' ? 'TIẾNG VIỆT' : 'TOÁN';
+      let total = 0;
+      exam.questions.forEach((q, i) => { total += (state.checked[i]?.score || 0); });
+      const ratio = total / maxPts;
+      const stars = ratio >= 0.95 ? 5 : ratio >= 0.8 ? 4 : ratio >= 0.65 ? 3 : ratio >= 0.5 ? 2 : 1;
+      const praise = ratio >= 0.9 ? 'Bé xuất sắc quá! Nhận ngay 5 sao vàng nhé!'
+        : ratio >= 0.7 ? 'Bé làm bài rất giỏi! Phát huy nhé!'
+        : 'Bé cố gắng lắm! Mình luyện thêm một chút nữa nha!';
+      const name = state.studentName.trim() || 'Bé chăm ngoan';
+
+      return `
+        <div class="kid-card p-6 sm:p-8 text-center pop-in space-y-5">
+          <div class="flex justify-center">${svgBee('happy')}</div>
+          <div>
+            <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm">
+              PHIẾU KHEN THƯỞNG • ${subjLabel} • ${exam.title.toUpperCase()}
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-800 mt-2">Chúc mừng ${name}!</h1>
+            <p class="text-slate-600 font-bold text-base mt-1">${praise}</p>
+          </div>
+
+          <div class="inline-flex flex-col items-center bg-gradient-to-br from-amber-50 to-orange-50 border-3 border-amber-300 rounded-3xl px-8 py-5">
+            <div class="text-sm font-extrabold text-amber-800 uppercase">Tổng điểm của bé</div>
+            <div class="text-5xl font-black text-orange-600 my-1">${formatScore(total)} <span class="text-2xl text-amber-700">/ ${maxPts}</span></div>
+            <div class="text-3xl tracking-widest">${'⭐'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
+          </div>
+
+          <div class="grid grid-cols-2 ${exam.questions.length === 6 ? 'sm:grid-cols-3' : 'sm:grid-cols-5'} gap-2 text-left">
+            ${exam.questions.map((q, idx) => {
+              const r = state.checked[idx] || { score: 0, max: q.points, isFull: false };
+              return `
+                <div class="p-2.5 rounded-2xl border-2 text-center ${r.isFull ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                  <div class="text-xs font-extrabold text-slate-500">Câu ${q.id}</div>
+                  <div class="font-black text-base ${r.isFull ? 'text-emerald-700' : 'text-rose-600'}">
+                    ${r.isFull ? '✓' : '✗'} ${formatScore(r.score)}/${formatScore(r.max)}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          ${state.submitStatus === 'sending' ? `
+            <div class="text-sm font-extrabold text-blue-600">⏳ Đang gửi kết quả về bảng thống kê...</div>
+          ` : state.submitStatus === 'sent' ? `
+            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-800 font-extrabold text-sm">
+              ✅ Đã gửi kết quả của bé về Google Sheets!
+            </div>
+          ` : state.submitStatus === 'error' ? `
+            <div class="flex items-center justify-center gap-2">
+              <span class="text-sm font-extrabold text-rose-600">⚠️ Chưa gửi được kết quả.</span>
+              <button id="retrySubmitBtn" class="px-3 py-1 rounded-xl bg-rose-100 text-rose-700 font-extrabold text-xs">Gửi lại</button>
+            </div>
+          ` : ''}
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="retryExamBtn" class="btn-3d btn-primary px-6 py-3 rounded-2xl font-black text-base">
+              Làm lại ${exam.title} 🔄
+            </button>
+            <button id="backHomeBtn" class="btn-3d btn-blue px-6 py-3 rounded-2xl font-black text-base">
+              Chọn đề khác 📚
+            </button>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDING & RENDER LOOP
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (state.view === 'home') root.innerHTML = renderHome();
+      else if (state.view === 'quiz') root.innerHTML = renderQuiz();
+      else root.innerHTML = renderResult();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const soundBtn = document.getElementById('toggleSoundBtn');
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) sfxClick();
+          render();
+        });
+      }
+
+      const nameInput = document.getElementById('studentNameInput');
+      if (nameInput) {
+        nameInput.addEventListener('input', (e) => { state.studentName = e.target.value; });
+      }
+      const classInput = document.getElementById('studentClassInput');
+      if (classInput) {
+        classInput.addEventListener('input', (e) => { state.studentClass = e.target.value; });
+      }
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      if (openSettingsBtn) {
+        openSettingsBtn.addEventListener('click', () => { sfxClick(); state.showSettings = !state.showSettings; render(); });
+      }
+      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      if (closeSettingsBtn) {
+        closeSettingsBtn.addEventListener('click', () => { sfxClick(); state.showSettings = false; render(); });
+      }
+      const saveSheetUrlBtn = document.getElementById('saveSheetUrlBtn');
+      if (saveSheetUrlBtn) {
+        saveSheetUrlBtn.addEventListener('click', () => {
+          sfxClick();
+          const inp = document.getElementById('sheetUrlInput');
+          state.sheetUrl = inp ? inp.value.trim() : '';
+          saveSheetUrl(state.sheetUrl);
+          state.showSettings = false;
+          render();
+        });
+      }
+      const retrySubmitBtn = document.getElementById('retrySubmitBtn');
+      if (retrySubmitBtn) {
+        retrySubmitBtn.addEventListener('click', () => { sfxClick(); submitResultToSheet(); });
+      }
+
+      document.querySelectorAll('[data-start-exam]').forEach(btn => {
+        btn.addEventListener('click', () => startExam(Number(btn.dataset.startExam)));
+      });
+
+      const backHome = document.getElementById('backHomeBtn');
+      if (backHome) {
+        backHome.addEventListener('click', () => { sfxClick(); state.view = 'home'; render(); });
+      }
+
+      const retryBtn = document.getElementById('retryExamBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => startExam(state.examIndex));
+      }
+
+      const speakBtn = document.getElementById('speakBtn');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', () => {
+          const q = currentQ();
+          speakText(`Câu ${q.id}. ${q.prompt}`);
+        });
+      }
+
+      document.querySelectorAll('[data-go-q]').forEach(btn => {
+        btn.addEventListener('click', () => goQuestion(Number(btn.dataset.goQ)));
+      });
+
+      const prevBtn = document.getElementById('prevBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (state.qIndex > 0) goQuestion(state.qIndex - 1); });
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', () => goQuestion(state.qIndex + 1));
+
+      const checkBtn = document.getElementById('checkBtn');
+      if (checkBtn) checkBtn.addEventListener('click', checkCurrentQuestion);
+
+      const finishBtn = document.getElementById('finishBtn');
+      if (finishBtn) finishBtn.addEventListener('click', finishExam);
+
+      // Tap-to-count badges on Câu 1
+      document.querySelectorAll('[data-count-tap]').forEach(el => {
+        el.addEventListener('click', () => {
+          sfxClick();
+          const idx = Number(el.dataset.countTap);
+          if (state.countedSet[idx]) {
+            delete state.countedSet[idx];
+          } else {
+            const nextNum = Object.keys(state.countedSet).length + 1;
+            state.countedSet[idx] = nextNum;
+          }
+          render();
+        });
+      });
+
+      // Pick number option (Câu 1, Câu 2)
+      document.querySelectorAll('[data-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          state.answers[state.qIndex] = Number(btn.dataset.pick);
+          render();
+        });
+      });
+
+      // Pick string option (Câu 4)
+      document.querySelectorAll('[data-pick-str]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          state.answers[state.qIndex] = btn.dataset.pickStr;
+          render();
+        });
+      });
+
+      // True/False (Câu 3)
+      document.querySelectorAll('[data-tf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const [idxStr, valStr] = btn.dataset.tf.split(':');
+          const ans = getAnswer(state.qIndex);
+          ans[Number(idxStr)] = (valStr === 'true');
+          render();
+        });
+      });
+
+      // Sort (Câu 6)
+      document.querySelectorAll('[data-sort-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const n = Number(btn.dataset.sortAdd);
+          const ans = getAnswer(state.qIndex);
+          if (!ans.includes(n) && ans.length < 4) ans.push(n);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-sort-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const idx = Number(btn.dataset.sortRemove);
+          const ans = getAnswer(state.qIndex);
+          ans.splice(idx, 1);
+          render();
+        });
+      });
+
+      // Select active slot (Câu 7, 8, 10)
+      document.querySelectorAll('[data-select-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const raw = btn.dataset.selectSlot;
+          state.activeSlot = /^\d+$/.test(raw) ? Number(raw) : raw;
+          render();
+        });
+      });
+
+      // Compare (Câu 9)
+      document.querySelectorAll('[data-cmp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const [idxStr, sg] = btn.dataset.cmp.split(':');
+          const ans = getAnswer(state.qIndex);
+          ans[Number(idxStr)] = sg;
+          render();
+        });
+      });
+
+      // Equation operator (Câu 10)
+      document.querySelectorAll('[data-eq-op]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const ans = getAnswer(state.qIndex);
+          ans.op = btn.dataset.eqOp;
+          render();
+        });
+      });
+
+      // Switch subject (Toán / Tiếng Việt)
+      document.querySelectorAll('[data-switch-subject]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          state.subject = btn.dataset.switchSubject;
+          render();
+        });
+      });
+
+      // Speak reading passage (Tiếng Việt)
+      const speakPassageBtn = document.getElementById('speakPassageBtn');
+      if (speakPassageBtn) {
+        speakPassageBtn.addEventListener('click', () => {
+          const q = currentQ();
+          if (q.passage) speakText(`${q.passageTitle}. ${q.passage}`);
+        });
+      }
+
+      // TV Match word selection
+      document.querySelectorAll('[data-tv-word]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const w = btn.dataset.tvWord;
+          const ans = getAnswer(state.qIndex);
+          const slot = state.activeSlot ?? 0;
+          ans[slot] = w;
+          const nextEmpty = ans.findIndex(v => v === null);
+          if (nextEmpty !== -1) state.activeSlot = nextEmpty;
+          render();
+        });
+      });
+
+      // TV Fill sound
+      document.querySelectorAll('[data-tv-sound]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const [idxStr, ch] = btn.dataset.tvSound.split(':');
+          const ans = getAnswer(state.qIndex);
+          ans[Number(idxStr)] = ch;
+          render();
+        });
+      });
+
+      // TV Fill word
+      document.querySelectorAll('[data-tv-fword]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const [idxStr, ch] = btn.dataset.tvFword.split(':');
+          const ans = getAnswer(state.qIndex);
+          ans[Number(idxStr)] = ch;
+          render();
+        });
+      });
+
+      // TV Sort sentence
+      document.querySelectorAll('[data-tv-sent-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const tok = btn.dataset.tvSentAdd;
+          const ans = getAnswer(state.qIndex);
+          if (!ans.includes(tok)) ans.push(tok);
+          render();
+        });
+      });
+      document.querySelectorAll('[data-tv-sent-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const idx = Number(btn.dataset.tvSentRemove);
+          const ans = getAnswer(state.qIndex);
+          ans.splice(idx, 1);
+          render();
+        });
+      });
+
+      // Numpad (Câu 5, 7, 8, 10)
+      document.querySelectorAll('[data-numpad]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const val = btn.dataset.numpad;
+          const q = currentQ();
+          const ans = getAnswer(state.qIndex);
+          const numVal = val === 'clear' ? null : Number(val);
+
+          if (q.type === 'bond') {
+            state.answers[state.qIndex] = numVal;
+          } else if (q.type === 'calc4') {
+            const slot = state.activeSlot ?? 0;
+            ans[slot] = numVal;
+            if (numVal !== null) {
+              const nextEmpty = ans.findIndex(v => v === null);
+              if (nextEmpty !== -1) state.activeSlot = nextEmpty;
+            }
+          } else if (q.type === 'pyramid') {
+            const slot = state.activeSlot || 'm0';
+            ans[slot] = numVal;
+            if (numVal !== null) {
+              const order = ['m0', 'b2', 'top'];
+              const nextEmpty = order.find(k => ans[k] === null);
+              if (nextEmpty) state.activeSlot = nextEmpty;
+            }
+          } else if (q.type === 'picture_eq') {
+            const slot = state.activeSlot || 'a';
+            ans[slot] = numVal;
+            if (numVal !== null) {
+              const order = ['a', 'b', 'c'];
+              const nextEmpty = order.find(k => ans[k] === null);
+              if (nextEmpty) state.activeSlot = nextEmpty;
+            }
+          }
+          render();
+        });
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
