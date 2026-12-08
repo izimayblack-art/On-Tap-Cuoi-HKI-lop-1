@@ -191,24 +191,98 @@
     function sfxWin() { playTone([523.25, 659.25, 783.99, 659.25, 1046.5], 0.18, 'triangle', 0.16); }
 
     const CHEER_PHRASES = [
-      'Hoan hô! Bé giỏi quá đi thôi!',
-      'Tuyệt vời ông mặt trời! Bé làm đúng rồi!',
-      'Xuất sắc quá bé ơi! Thưởng cho bé một ngôi sao vàng nè!',
-      'Đỉnh quá luôn! Bạn ong vỗ tay khen bé nè!',
-      'Chính xác rồi! Bé thông minh lắm luôn!',
-      'Siêu nhân lớp Một đây rồi! Đúng hoàn toàn!'
+      'Giỏi quá con ơi! Cô khen con nha!',
+      'Đúng rồi nè con! Con thông minh quá chừng!',
+      'Xuất sắc luôn nè con ơi! Hay quá trời luôn!',
+      'Hoan hô con nha! Làm bài giỏi quá xá!',
+      'Tuyệt vời quá con ơi! Cô tặng con một ngôi sao nè!'
     ];
     const ENCOURAGE_PHRASES = [
-      'Gần đúng rồi bé ơi, cố lên nhé!',
-      'Không sao đâu, mình xem đáp án rồi cố gắng câu sau nha!'
+      'Gần đúng rồi con ơi, cố lên chút xíu nữa nha!',
+      'Không sao đâu con, mình xem đáp án rồi cố gắng câu sau nha!'
     ];
 
-    function pickVietnameseVoice() {
-      if (!('speechSynthesis' in window)) return null;
+    let speakingTarget = null; // null | 'question' | 'passage'
+    let cachedViVoice = null;
+    const VOICE_PREF_KEY = 'toan_lop_1_vui_hoc_voice_pref_v1';
+    function loadVoicePref() {
+      try { return localStorage.getItem(VOICE_PREF_KEY) || ''; } catch { return ''; }
+    }
+    function saveVoicePref(name) {
+      try { localStorage.setItem(VOICE_PREF_KEY, name || ''); } catch {}
+    }
+
+    function getVietnameseVoices() {
+      if (!('speechSynthesis' in window)) return [];
       const voices = window.speechSynthesis.getVoices() || [];
-      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi') && /female|nữ|linh|my|google/i.test(v.name))
-        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi'))
-        || null;
+      return voices.filter(v =>
+        (v.lang && v.lang.toLowerCase().startsWith('vi')) ||
+        /vietnam|tiếng việt/i.test(v.name || '')
+      );
+    }
+
+    function pickVietnameseVoice() {
+      const viVoices = getVietnameseVoices();
+      if (!viVoices.length) return cachedViVoice;
+      const pref = loadVoicePref();
+      if (pref) {
+        const exact = viVoices.find(v => v.name === pref);
+        if (exact) { cachedViVoice = exact; return exact; }
+      }
+      const maleRe = /namminh|male|\bnam\b|minh|anh khoa|hoang/i;
+      // 1. Prioritize Southern Vietnamese female voices (Apple Linh, Miền Nam, Saigon, Lan Nhi, Ngoc Anh)
+      const southFemaleRe = /linh|miền nam|mien nam|southern|saigon|sài gòn|lan nhi|ngoc anh|thao|nhi/i;
+      // 2. Other clear Vietnamese female voices (HoaiMy, Google Tiếng Việt, Mai, My, Nữ)
+      const femaleRe = /hoaimy|hoài my|google|gft|vif|vie-network|mai|my|lan|ngoc|an|nữ|female|woman|girl|chi|huyen/i;
+      const chosen =
+        viVoices.find(v => /linh.*(premium|enhanced)/i.test(v.name)) ||
+        viVoices.find(v => southFemaleRe.test(v.name) && !maleRe.test(v.name)) ||
+        viVoices.find(v => femaleRe.test(v.name) && !maleRe.test(v.name)) ||
+        viVoices.find(v => !maleRe.test(v.name)) ||
+        viVoices[0];
+      cachedViVoice = chosen;
+      return chosen;
+    }
+
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => { pickVietnameseVoice(); };
+      } catch (e) {}
+    }
+
+    function updateSpeakButtonsUI() {
+      const qBtn = document.getElementById('speakBtn');
+      if (qBtn) {
+        const active = speakingTarget === 'question';
+        qBtn.classList.toggle('ring-4', active);
+        qBtn.classList.toggle('ring-pink-300', active);
+        qBtn.classList.toggle('animate-pulse', active);
+        qBtn.classList.toggle('from-pink-500', active);
+        qBtn.classList.toggle('to-rose-500', active);
+        qBtn.classList.toggle('text-white', active);
+        qBtn.classList.toggle('from-pink-50', !active);
+        qBtn.classList.toggle('to-amber-50', !active);
+        qBtn.classList.toggle('text-rose-800', !active);
+        const lbl = qBtn.querySelector('[data-speak-label]');
+        if (lbl) lbl.textContent = active ? '⏹️ Cô đang đọc... (Bấm dừng)' : '🔊 Cô AI đọc câu này';
+      }
+      const pBtn = document.getElementById('speakPassageBtn');
+      if (pBtn) {
+        const active = speakingTarget === 'passage';
+        pBtn.classList.toggle('ring-2', active);
+        pBtn.classList.toggle('ring-emerald-400', active);
+        pBtn.classList.toggle('animate-pulse', active);
+        pBtn.textContent = active ? '⏹️ Dừng đọc bài' : '🎧 Cô AI đọc bài đọc';
+      }
+    }
+
+    function stopSpeaking() {
+      speakingTarget = null;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      updateSpeakButtonsUI();
     }
 
     function speakText(text, opts = {}) {
@@ -217,12 +291,72 @@
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'vi-VN';
-        utter.rate = opts.rate ?? 0.95;
-        utter.pitch = opts.pitch ?? 1.05;
+        utter.rate = opts.rate ?? 0.90;
+        utter.pitch = opts.pitch ?? 1.22;
+        utter.volume = 1.0;
         const v = pickVietnameseVoice();
         if (v) utter.voice = v;
+        if (opts.target) {
+          speakingTarget = opts.target;
+          updateSpeakButtonsUI();
+          utter.onend = () => {
+            if (speakingTarget === opts.target) {
+              speakingTarget = null;
+              updateSpeakButtonsUI();
+            }
+          };
+          utter.onerror = () => {
+            if (speakingTarget === opts.target) {
+              speakingTarget = null;
+              updateSpeakButtonsUI();
+            }
+          };
+        }
         window.speechSynthesis.speak(utter);
       } catch (e) {}
+    }
+
+    function exprToSpokenVi(expr) {
+      return String(expr)
+        .replace(/\+/g, ' cộng ')
+        .replace(/[–-]/g, ' trừ ')
+        .replace(/=/g, ' bằng mấy')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildQuestionSpeech(q) {
+      const letters = ['A', 'B', 'C'];
+      let parts = [`Câu ${q.id}. ${q.prompt}`];
+      if (q.type === 'count') {
+        parts.push(q.options.map((o, i) => `Đáp án ${letters[i]}: ${o}`).join('. ') + '.');
+      } else if (q.type === 'between') {
+        parts.push(`Số nào lớn hơn ${q.left} và bé hơn ${q.right}?`);
+      } else if (q.type === 'tf') {
+        parts.push(q.items.map((it, i) => `Ý ${letters[i]}: ${it.text}`).join(' '));
+      } else if (q.type === 'solid') {
+        parts.push('Khối lập phương hay khối hộp chữ nhật?');
+      } else if (q.type === 'sort') {
+        parts.push(`Các số là: ${q.numbers.join(', ')}.`);
+      } else if (q.type === 'calc4') {
+        parts.push(q.items.map(it => exprToSpokenVi(it.expr)).join('. ') + '.');
+      } else if (q.type === 'compare') {
+        parts = [`Câu ${q.id}. Bé hãy chọn dấu lớn hơn, bằng, hoặc bé hơn điền vào chỗ trống.`];
+      } else if (q.type === 'tv_match') {
+        parts.push(`Các từ gồm có: ${q.wordChoices.join(', ')}.`);
+      } else if (q.type === 'tv_mcq') {
+        parts.push(q.options.map((o, i) => `Đáp án ${letters[i]}: ${o}`).join('. ') + '.');
+      } else if (q.type === 'tv_fill_sound') {
+        parts = [`Câu ${q.id}. Bé hãy chọn âm ${q.choices[0]} hay âm ${q.choices[1]} điền vào chỗ trống.`];
+      } else if (q.type === 'tv_fill_word') {
+        parts = [`Câu ${q.id}. Bé hãy chọn từ ${q.choices.join(' hoặc ')} điền vào chỗ trống.`];
+        q.items.forEach((it, idx) => {
+          parts.push(`Câu ${idx + 1}: ${it.before} chỗ trống ${it.after}`);
+        });
+      } else if (q.type === 'tv_sort_sent') {
+        parts.push(`Các từ gồm có: ${q.tokens.join(', ')}.`);
+      }
+      return parts.join(' ');
     }
 
     function speakCheer(isCorrect) {
@@ -239,10 +373,10 @@
       const ratio = total / maxPts;
       const scoreSpoken = String(formatScore(total)).replace(',', ' phẩy ');
       const msg = ratio >= 0.9
-        ? `Hoan hô ${name}! Bé đạt ${scoreSpoken} trên ${maxPts} điểm! Bé xuất sắc quá đi thôi!`
+        ? `Hoan hô ${name} nha! Con đạt ${scoreSpoken} trên ${maxPts} điểm luôn! Xuất sắc quá trời quá đất!`
         : ratio >= 0.7
-        ? `Chúc mừng ${name} đã hoàn thành bài thi với ${scoreSpoken} trên ${maxPts} điểm! Bé giỏi lắm!`
-        : `Hoan hô ${name} đã hoàn thành bài thi! Bé đạt ${scoreSpoken} trên ${maxPts} điểm, cố gắng thêm chút nữa nhé!`;
+        ? `Cô khen ${name} đã hoàn thành bài thi với ${scoreSpoken} trên ${maxPts} điểm nha! Con giỏi quá chừng!`
+        : `Hoan hô ${name} đã hoàn thành bài thi nha! Con đạt ${scoreSpoken} trên ${maxPts} điểm, cố gắng thêm chút xíu nữa là giỏi liền à!`;
       setTimeout(() => {
         speakText(msg, { pitch: 1.24, rate: 1.0 });
       }, 380);
@@ -1452,6 +1586,7 @@
     }
 
     function startExam(idx) {
+      stopSpeaking();
       sfxClick();
       state.examIndex = idx;
       state.qIndex = 0;
@@ -1471,6 +1606,7 @@
     }
 
     function goQuestion(idx) {
+      stopSpeaking();
       sfxClick();
       state.qIndex = idx;
       state.countedSet = {};
@@ -2142,8 +2278,8 @@
           <div class="bg-emerald-50/80 border-2 border-emerald-200 rounded-3xl p-4 sm:p-5 mb-4">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div class="text-lg font-black text-emerald-900">📖 ${q.passageTitle}</div>
-              <button id="speakPassageBtn" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-800 font-extrabold text-xs">
-                🗣️ Nghe đọc bài
+              <button id="speakPassageBtn" class="btn-3d px-3 py-1.5 rounded-full bg-white border-2 border-emerald-300 text-emerald-800 font-extrabold text-xs sm:text-sm transition">
+                🎧 Cô AI đọc bài đọc
               </button>
             </div>
             <p class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">${q.passage}</p>
@@ -2300,8 +2436,9 @@
                 </span>
                 <h2 class="text-lg sm:text-xl font-black text-slate-800">${q.prompt}</h2>
               </div>
-              <button id="speakBtn" class="btn-3d shrink-0 px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm flex items-center gap-1" title="Nghe đọc đề">
-                🗣️ <span class="hidden sm:inline">Đọc đề</span>
+              <button id="speakBtn" class="btn-3d shrink-0 pl-1.5 pr-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-300 text-rose-800 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition" title="Bấm để cô AI đọc câu hỏi giúp bé">
+                <img src="${TEACHER_LOGO_URI}" alt="Cô AI" class="w-8 h-8 rounded-full object-cover border-2 border-white shadow-sm bg-white" />
+                <span data-speak-label>🔊 Cô AI đọc câu này</span>
               </button>
             </div>
 
@@ -2385,7 +2522,19 @@
             <div class="flex items-center justify-center gap-2">
               <span class="text-sm font-extrabold text-rose-600">⚠️ Chưa gửi được kết quả.</span>
               <button id="retrySubmitBtn" class="px-3 py-1 rounded-xl bg-rose-100 text-rose-700 font-extrabold text-xs">Gửi lại</button>
+              <div class="pt-3 border-t border-sky-200 space-y-2">
+              <div class="font-black text-blue-900 text-sm">🎙️ Giọng cô giáo AI (ưu tiên giọng nữ miền Nam trong trẻo)</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="voiceSelect" class="flex-1 px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold text-xs sm:text-sm text-slate-700">
+                  <option value="">✨ Tự động chọn giọng nữ miền Nam (Linh / Hoài My)</option>
+                  ${getVietnameseVoices().map(v => `<option value="${v.name.replace(/"/g, '&quot;')}" ${loadVoicePref() === v.name ? 'selected' : ''}>${v.name} (${v.lang})</option>`).join('')}
+                </select>
+                <button id="testVoiceBtn" class="btn-3d px-4 py-2 rounded-xl bg-pink-500 text-white font-extrabold text-xs sm:text-sm shrink-0">
+                  🔊 Nghe thử giọng cô
+                </button>
+              </div>
             </div>
+          </div>
           ` : ''}
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button id="retryExamBtn" class="btn-3d btn-primary px-6 py-3 rounded-2xl font-black text-base">
@@ -2447,6 +2596,19 @@
           render();
         });
       }
+      const voiceSelect = document.getElementById('voiceSelect');
+      if (voiceSelect) {
+        voiceSelect.addEventListener('change', (e) => {
+          saveVoicePref(e.target.value);
+          pickVietnameseVoice();
+        });
+      }
+      const testVoiceBtn = document.getElementById('testVoiceBtn');
+      if (testVoiceBtn) {
+        testVoiceBtn.addEventListener('click', () => {
+          speakText('Chào các con lớp Một trường Tiểu học Trưng Vương nha! Cô Gia Nghi chúc các con làm bài thật giỏi và vui vẻ nè!', { rate: 0.90, pitch: 1.22 });
+        });
+      }
       const retrySubmitBtn = document.getElementById('retrySubmitBtn');
       if (retrySubmitBtn) {
         retrySubmitBtn.addEventListener('click', () => { sfxClick(); submitResultToSheet(); });
@@ -2458,7 +2620,7 @@
 
       const backHome = document.getElementById('backHomeBtn');
       if (backHome) {
-        backHome.addEventListener('click', () => { sfxClick(); state.view = 'home'; render(); });
+        backHome.addEventListener('click', () => { stopSpeaking(); sfxClick(); state.view = 'home'; render(); });
       }
 
       const retryBtn = document.getElementById('retryExamBtn');
@@ -2469,8 +2631,12 @@
       const speakBtn = document.getElementById('speakBtn');
       if (speakBtn) {
         speakBtn.addEventListener('click', () => {
+          if (speakingTarget === 'question') {
+            stopSpeaking();
+            return;
+          }
           const q = currentQ();
-          speakText(`Câu ${q.id}. ${q.prompt}`);
+          speakText(buildQuestionSpeech(q), { target: 'question', rate: 0.90, pitch: 1.22 });
         });
       }
 
@@ -2598,8 +2764,14 @@
       const speakPassageBtn = document.getElementById('speakPassageBtn');
       if (speakPassageBtn) {
         speakPassageBtn.addEventListener('click', () => {
+          if (speakingTarget === 'passage') {
+            stopSpeaking();
+            return;
+          }
           const q = currentQ();
-          if (q.passage) speakText(`${q.passageTitle}. ${q.passage}`);
+          if (q.passage) {
+            speakText(`Bài đọc: ${q.passageTitle}. ${q.passage}`, { target: 'passage', rate: 0.87, pitch: 1.20 });
+          }
         });
       }
 
