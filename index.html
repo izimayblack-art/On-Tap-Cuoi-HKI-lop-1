@@ -1876,6 +1876,7 @@
     }
 
     async function submitResultToSheet() {
+      if (!state.loggedInStudent) { render(); return; }
       const url = (state.sheetUrl || '').trim();
       if (!url || !url.startsWith('https://')) {
         state.submitStatus = 'no_url';
@@ -1893,8 +1894,8 @@
       });
 
       const payload = {
-        studentName: state.studentName.trim() || 'Bé chăm ngoan',
-        studentClass: state.studentClass.trim() || 'Lớp 1',
+        studentName: state.loggedInStudent.name,
+        studentClass: state.loggedInStudent.cls,
         examTitle: `${state.subject === 'tv' ? 'Tiếng Việt' : 'Toán'} - ${exam.title}`,
         totalScore: Number(total.toFixed(2)),
         fullCorrect: fullCorrectCount,
@@ -1919,6 +1920,7 @@
     }
 
     function finishExam() {
+      if (!state.loggedInStudent) { render(); return; }
       const exam = currentExam();
       let total = 0;
       exam.questions.forEach((q, idx) => {
@@ -1934,7 +1936,7 @@
       state.view = 'result';
       sfxWin();
       render();
-      const displayName = state.studentName.trim() || 'Bé chăm ngoan';
+      const displayName = state.loggedInStudent.name;
       speakFinishCelebration(displayName, total, maxPts);
       if (typeof confetti === 'function' && (total / maxPts) >= 0.7) {
         confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
