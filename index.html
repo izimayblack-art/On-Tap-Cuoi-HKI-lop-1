@@ -1615,18 +1615,59 @@
         normPhone(st.phone) === nPhone
       ) || null;
     }
+    const LAST_ACTIVE_KEY = 'toan_lop_1_vui_hoc_last_active_1d_v1';
+    const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 phút không hoạt động / thoát ra ngoài
+    let lastActiveWriteTs = 0;
+    let initialSessionExpired = false;
+
+    function getLastActiveTs() {
+      try {
+        const v = Number(localStorage.getItem(LAST_ACTIVE_KEY));
+        return Number.isFinite(v) && v > 0 ? v : 0;
+      } catch { return 0; }
+    }
+    function touchLastActive(force = false) {
+      const now = Date.now();
+      if (!force && (now - lastActiveWriteTs) < 15000) return;
+      lastActiveWriteTs = now;
+      try { localStorage.setItem(LAST_ACTIVE_KEY, String(now)); } catch {}
+    }
+    function isSessionExpired() {
+      const last = getLastActiveTs();
+      if (!last) return true;
+      return (Date.now() - last) > SESSION_TIMEOUT_MS;
+    }
     function loadAuthStudent() {
       try {
         const raw = localStorage.getItem(AUTH_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        return findStudent1D(parsed.name, parsed.cls, parsed.phone);
+        const found = findStudent1D(parsed.name, parsed.cls, parsed.phone);
+        if (!found) {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          localStorage.removeItem(LAST_ACTIVE_KEY);
+          return null;
+        }
+        if (isSessionExpired()) {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          localStorage.removeItem(LAST_ACTIVE_KEY);
+          initialSessionExpired = true;
+          return null;
+        }
+        touchLastActive(true);
+        return found;
       } catch { return null; }
     }
     function saveAuthStudent(student) {
       try {
-        if (!student) localStorage.removeItem(AUTH_STORAGE_KEY);
-        else localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(student));
+        if (!student) {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          localStorage.removeItem(LAST_ACTIVE_KEY);
+          lastActiveWriteTs = 0;
+        } else {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(student));
+          touchLastActive(true);
+        }
       } catch {}
     }
 
@@ -1661,7 +1702,7 @@
       loginName: '',
       loginClass: '',
       loginPhone: '',
-      loginError: '',
+      loginError: initialSessionExpired ? 'Phiên đăng nhập đã hết hạn vì thoát ra ngoài quá 30 phút. Con vui lòng đăng nhập lại nhé!' : '',
       sheetUrl: loadSheetUrl(),
       showSettings: false,
       submitStatus: 'idle',
@@ -3120,6 +3161,45 @@
         });
       });
     }
+
+    function checkSessionTimeout() {
+      if (!state.loggedInStudent) return;
+      if (isSessionExpired()) {
+        stopSpeaking();
+        state.loggedInStudent = null;
+        state.studentName = '';
+        state.studentClass = '';
+        state.loginName = '';
+        state.loginClass = '';
+        state.loginPhone = '';
+        state.loginError = 'Phiên đăng nhập đã hết hạn vì thoát ra ngoài quá 30 phút. Con vui lòng đăng nhập lại nhé!';
+        state.view = 'home';
+        saveAuthStudent(null);
+        render();
+      }
+    }
+
+    ['click', 'keydown', 'touchstart', 'input'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (state.loggedInStudent) touchLastActive(false);
+      }, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!state.loggedInStudent) return;
+      if (document.hidden) touchLastActive(true);
+      else checkSessionTimeout();
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (state.loggedInStudent) touchLastActive(true);
+    });
+    window.addEventListener('beforeunload', () => {
+      if (state.loggedInStudent) touchLastActive(true);
+    });
+    window.addEventListener('focus', checkSessionTimeout);
+    window.addEventListener('pageshow', checkSessionTimeout);
+    setInterval(checkSessionTimeout, 60000);
 
     render();
   </script>
