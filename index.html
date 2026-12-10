@@ -24,12 +24,44 @@
       overflow-x: hidden;
     }
     .kid-card {
-      background: rgba(255, 255, 255, 0.90);
+      background-color: rgba(255, 253, 247, 0.93);
+      background-image: radial-gradient(rgba(147, 197, 253, 0.24) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 3px solid #D9ECFF;
+      border: 3px solid #CFE6FF;
       border-radius: 28px;
       box-shadow: 0 12px 30px rgba(59, 130, 246, 0.14);
+    }
+    .home-hero-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #FFFDF7;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.72) 2.2px, transparent 2.2px),
+        radial-gradient(rgba(251, 191, 36, 0.22) 2px, transparent 2px),
+        linear-gradient(135deg, #DDF3FF 0%, #FFF7D6 50%, #FFE6F2 100%);
+      background-size: 26px 26px, 38px 38px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+      border: 3px solid #BAE0FF;
+      border-radius: 30px;
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.18);
+    }
+    .home-hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, #60A5FA 0%, #34D399 25%, #FBBF24 50%, #F472B6 75%, #A78BFA 100%);
+    }
+    .exam-card-cute {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      border-width: 3px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.8px, transparent 1.8px);
+      background-size: 16px 16px;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.10);
     }
     .login-card-cute {
       background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,253,245,0.88) 100%);
@@ -2169,24 +2201,33 @@
     function renderHome() {
       const list = examList();
       const maxPts = state.subject === 'tv' ? 6 : 10;
+      const cardThemes = [
+        { bg: 'bg-sky-50/95 border-sky-200 hover:border-sky-400', motif: '☁️', accent: 'text-sky-700' },
+        { bg: 'bg-amber-50/95 border-amber-200 hover:border-amber-400', motif: '⭐', accent: 'text-amber-700' },
+        { bg: 'bg-emerald-50/95 border-emerald-200 hover:border-emerald-400', motif: '🍀', accent: 'text-emerald-700' },
+        { bg: 'bg-pink-50/95 border-pink-200 hover:border-pink-400', motif: '🌸', accent: 'text-pink-700' },
+        { bg: 'bg-violet-50/95 border-violet-200 hover:border-violet-400', motif: '🦋', accent: 'text-violet-700' }
+      ];
       const cards = list.map((ex, i) => {
+        const theme = cardThemes[i % cardThemes.length];
         const best = state.bestScores[scoreKey(state.subject, ex.id)] ?? (state.subject === 'toan' ? state.bestScores[ex.id] : undefined);
         const badge = best !== undefined
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">⭐ ${formatScore(best)}/${maxPts}</span>`
-          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">Chưa làm</span>`;
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-extrabold text-xs shadow-sm">⭐ ${formatScore(best)}/${maxPts}</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/85 border border-slate-200 text-slate-500 font-bold text-xs">Chưa làm</span>`;
         return `
-          <button data-start-exam="${i}" class="btn-3d kid-card p-4 text-left hover:border-blue-400 hover:-translate-y-1 flex flex-col justify-between gap-3 cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
+          <button data-start-exam="${i}" class="btn-3d exam-card-cute ${theme.bg} p-4 text-left hover:-translate-y-1 flex flex-col justify-between gap-3 cursor-pointer">
+            <span class="pointer-events-none select-none absolute bottom-2 right-3 text-2xl opacity-35">${theme.motif}</span>
+            <div class="flex items-center justify-between gap-2 relative z-10">
               <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${ex.badgeColor} text-white font-black text-xl flex items-center justify-center shadow">
                 ${ex.id}
               </div>
               ${badge}
             </div>
-            <div>
+            <div class="relative z-10">
               <div class="text-xl font-black text-slate-800">${ex.title}</div>
-              <div class="text-sm font-bold text-slate-500">${ex.subtitle}</div>
+              <div class="text-sm font-bold text-slate-600">${ex.subtitle}</div>
             </div>
-            <div class="text-sm font-extrabold text-blue-600 flex items-center gap-1">
+            <div class="text-sm font-extrabold ${theme.accent} flex items-center gap-1 relative z-10">
               Bắt đầu làm bài <span>→</span>
             </div>
           </button>`;
@@ -2228,10 +2269,17 @@
 
       return `
         ${welcomeModal}
-        <div class="space-y-5 pop-in">
-          <div class="kid-card p-5 sm:p-7 bg-gradient-to-r from-sky-50 via-white to-amber-50">
-            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-              <img src="${TEACHER_LOGO_URI}" alt="Logo Cô Gia Nghi" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shadow-md border-4 border-white ring-2 ring-sky-300 shrink-0 bg-white" />
+        <div class="space-y-5 pt-2 pop-in">
+          <div class="home-hero-card p-5 pt-7 sm:p-7">
+            <span class="pointer-events-none select-none absolute top-4 left-4 text-2xl opacity-80 animate-float">🌈</span>
+            <span class="pointer-events-none select-none absolute top-4 right-4 text-2xl opacity-85 animate-twinkle">⭐</span>
+            <span class="pointer-events-none select-none absolute bottom-3 left-4 text-xl opacity-75 animate-float-rev">🌸</span>
+            <span class="pointer-events-none select-none absolute bottom-3 right-4 text-xl opacity-75 animate-float">🦋</span>
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left relative z-10">
+              <div class="relative shrink-0">
+                <img src="${TEACHER_LOGO_URI}" alt="Logo Cô Gia Nghi" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shadow-lg border-4 border-white ring-4 ring-sky-200 bg-white" />
+                <span class="absolute -bottom-1 -right-1 text-xl animate-twinkle">🐝</span>
+              </div>
               <div class="flex-1">
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1.5">
                   <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-200 font-extrabold text-xs tracking-wide">
